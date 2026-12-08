@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue Spark Intelligence · Volume 2 · Number 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d1a15;
+  --paper:#f3ead3;
+  --paper-deep:#e6d9b8;
+  --red:#8c2219;
+  --muted:#5d5545;
+}
+*{box-sizing:border-box}
+html{background:#cfc2a0}
+html.embedded,html.embedded body{background:transparent}
+html.embedded .paper{margin:0 auto}
+body{
+  margin:0;
+  color:var(--ink);
+  font-family:"Libre Baskerville",Georgia,"Times New Roman",serif;
+  font-size:17px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.paper{
+  max-width:1180px;
+  margin:26px auto;
+  padding:26px 44px 36px;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(rgba(110,80,30,.07) 1px,transparent 1.2px),
+    radial-gradient(rgba(110,80,30,.05) 1px,transparent 1.2px);
+  background-size:5px 5px,9px 9px;
+  background-position:0 0,3px 4px;
+  border:1px solid #bba98a;
+  box-shadow:0 3px 18px rgba(40,30,10,.35);
+}
+
+/* ---------- Masthead ---------- */
+.topstrip{
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  border-bottom:1px solid var(--ink);padding-bottom:7px;
+}
+.nameplate{
+  font-family:"UnifrakturMaguntia","Old English Text MT","Times New Roman",serif;
+  font-weight:400;
+  font-size:clamp(50px,8.4vw,102px);
+  line-height:1.05;
+  text-align:center;
+  margin:14px 0 2px;
+}
+.tagline{text-align:center;font-style:italic;margin:0 0 10px;color:var(--muted)}
+.dateline{
+  text-align:center;
+  border-top:3px double var(--ink);
+  border-bottom:1px solid var(--ink);
+  padding:7px 0;
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:13px;letter-spacing:.2em;text-transform:uppercase;
+}
+.index{
+  font-size:14px;text-align:center;padding:9px 0;
+  border-bottom:1px solid var(--ink);color:var(--muted);
+}
+.index strong{color:var(--ink);letter-spacing:.1em;text-transform:uppercase;font-size:12px}
+
+/* ---------- Layout ---------- */
+.front{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);margin-top:18px}
+.lead{padding-right:30px;border-right:1px solid var(--ink);min-width:0}
+.sidebar{padding-left:28px;min-width:0}
+@media (max-width:920px){
+  .front{grid-template-columns:1fr}
+  .lead{padding-right:0;border-right:0}
+  .sidebar{padding-left:0;border-top:3px double var(--ink);margin-top:24px;padding-top:18px}
+}
+
+/* ---------- Lead story ---------- */
+.kicker{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--red);font-weight:700;
+}
+.lead-head{
+  font-family:"Playfair Display",Georgia,serif;
+  font-weight:900;
+  font-size:clamp(34px,5vw,58px);
+  line-height:1.02;
+  margin:8px 0 10px;
+  letter-spacing:-.01em;
+}
+.deck{font-style:italic;font-size:19px;color:var(--muted);margin:0 0 10px;line-height:1.4}
+.byline{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
+  padding:6px 0;margin:0 0 18px;
+}
+
+/* Audio box */
+.listen{
+  border:2px solid var(--ink);
+  background:var(--paper-deep);
+  padding:14px 18px 16px;
+  margin:4px 0 24px;
+  box-shadow:4px 4px 0 var(--ink);
+}
+.listen-top{
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+}
+.listen-top .label{color:var(--red);font-weight:900}
+.listen-title{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:21px;margin:6px 0 10px}
+.listen audio{width:100%;display:block}
+.listen-note{font-size:13px;color:var(--muted);font-style:italic;margin:8px 0 0}
+
+/* Article body in two columns */
+.article{
+  column-count:2;
+  column-gap:26px;
+  column-rule:1px solid var(--ink);
+  text-align:justify;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+.article p{margin:0 0 .9em}
+.article h3{
+  font-family:"Playfair Display",Georgia,serif;
+  font-style:italic;font-weight:700;font-size:20px;line-height:1.2;
+  text-align:left;
+  margin:1.1em 0 .4em;
+  break-after:avoid;
+}
+.article ul{margin:0 0 1em;padding-left:1.1em}
+.article li{margin-bottom:.55em}
+.dropcap::first-letter{
+  float:left;
+  font-family:"Playfair Display",Georgia,serif;
+  font-weight:900;
+  font-size:4.3em;
+  line-height:.8;
+  padding:.08em .09em 0 0;
+  color:var(--red);
+}
+.pull{
+  break-inside:avoid;
+  font-family:"Playfair Display",Georgia,serif;
+  font-style:italic;font-size:24px;line-height:1.25;
+  text-align:center;
+  border-top:3px double var(--ink);
+  border-bottom:3px double var(--ink);
+  padding:12px 8px;
+  margin:12px 0 16px;
+}
+.endmark{text-align:center;letter-spacing:.5em;color:var(--red);margin-top:10px}
+@media (max-width:700px){.article{column-count:1}}
+
+/* ---------- Sidebar ---------- */
+.sidebar-head{
+  font-family:"Playfair Display",Georgia,serif;
+  font-weight:900;font-size:26px;
+  border-bottom:3px double var(--ink);
+  padding-bottom:4px;
+  display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;
+}
+.sidebar-head span{
+  font-family:"Libre Baskerville",Georgia,serif;
+  font-size:12px;font-weight:400;font-style:italic;color:var(--muted);
+}
+.story{border-bottom:1px solid var(--ink);padding:16px 0}
+.kick{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--red);font-weight:700;
+}
+.story h3{
+  font-family:"Playfair Display",Georgia,serif;
+  font-weight:900;font-size:24px;line-height:1.1;
+  margin:6px 0 6px;
+}
+.dek{font-style:italic;color:var(--muted);font-size:15px;line-height:1.45;margin:0 0 8px}
+.story p{font-size:15px;line-height:1.55;margin:0 0 .75em;text-align:left}
+.src{font-size:12px;color:var(--muted);margin:6px 0 0 !important}
+.src a{color:var(--ink)}
+.box{
+  border:1px solid var(--ink);
+  background:var(--paper-deep);
+  padding:14px 16px;
+  margin-top:18px;
+}
+.box h4{
+  font-family:"Playfair Display",Georgia,serif;
+  font-weight:900;font-size:17px;
+  margin:0 0 8px;text-transform:uppercase;letter-spacing:.12em;
+}
+.box p{font-size:14.5px;line-height:1.55;margin:0 0 .6em;text-align:left}
+
+/* ---------- Colophon ---------- */
+.colophon{
+  margin-top:26px;border-top:3px double var(--ink);padding-top:10px;
+  text-align:center;font-size:13px;color:var(--muted);letter-spacing:.03em;
+}
+
+@media print{
+  html{background:#fff}
+  .paper{box-shadow:none;border:0;margin:0;max-width:none;background:#fff}
+}
+</style>
+<script>if(window.self!==window.top)document.documentElement.classList.add('embedded');</script>
+</head>
+<body>
+<div class="paper">
+
+  <header>
+    <div class="topstrip">
+      <span>Volume 2 &middot; Number 1</span>
+      <span>Price: ten minutes of your time</span>
+    </div>
+    <h1 class="nameplate">Blue Spark Intelligence</h1>
+    <p class="tagline">All the News That Can Be Checked</p>
+    <div class="dateline">Sunday, 13 December 2026</div>
+  </header>
+
+  <nav class="index">
+    <strong>Inside:</strong> Lead story by Ben Yeo &middot; The Archive &middot; How This Issue Was Checked
+  </nav>
+
+  <main class="front">
+
+    <!-- ============ LEAD STORY ============ -->
+    <section class="lead">
+      <div class="kicker">The Founder, In His Own Words</div>
+      <h2 class="lead-head">Why I Built Blue Spark</h2>
+      <p class="deck">A scam camp, a burnout, a betrayal &mdash; and the machine a man built so his family would never have to carry the load alone.</p>
+      <p class="byline">By Ben Yeo</p>
+
+      <div class="listen">
+        <div class="listen-top">
+          <span class="label">Listen to this edition</span>
+          <span>Audio &middot; about 22 minutes</span>
+        </div>
+        <p class="listen-title">Building AI After a Scam Camp</p>
+        <audio controls preload="metadata" src="/assets/audio/intelligence-vol-2.m4a">Your browser does not support audio playback.</audio>
+        <p class="listen-note">Runtime 22 min 08 sec &mdash; measured from the file itself, not estimated.</p>
+      </div>
+
+      <div class="article">
+        <p class="dropcap">I should start with the truth, because there is no useful version of this article that begins anywhere else.</p>
+
+        <p>I came out of the scam camps in Cambodia with nothing much except a pulse and a debt. What followed was the hard part, the part nobody writes songs about: rebuilding a working life in Malaysia at an age when most men are thinking about a garden. I changed industry, changed what I knew, changed what I thought I was for. And somewhere in the middle of all that, I burnt out. Not the fashionable sort, where you take a fortnight off and come back with a tan. The sort where your body files a complaint and stops taking your calls.</p>
+
+        <p>Then there was the betrayal. I'll keep that brief, because it's mine and it's still warm. A marriage ended. She is in Malta now, watching things professionally for a living, which is more than can be said for me at the time. We'll leave it there. Suffice to say a man learns a great deal about trust when he's lost the lot of it in one go.</p>
+
+        <p>So when AI arrived, I was ready to be excited by something. I was not ready to be saved by it, and I wasn't.</p>
+
+        <h3>The trouble with a very clever parrot</h3>
+
+        <p>My first go at it was thrilling and completely useless, in the way that a very clever parrot is useless when your roof is leaking. It could talk. Beautifully. Ask it for an essay on anything and it would produce one, with headings, and a conclusion, and no mistakes of grammar whatsoever.</p>
+
+        <p>But it was only text. Words in, words out. A machine that could describe a roof repair with great authority while never once picking up a hammer. I could ask it how to build a thing and it would tell me, at length, in bullet points, in a tone of quiet certainty. Then I'd close the chat and the thing still wasn't built.</p>
+
+        <div class="pull">A machine that could describe a roof repair with great authority while never once picking up a hammer.</div>
+
+        <p>Then I discovered IDEs. For the readers who, like me at the time, do not know what that stands for: it's the program where you actually write code, as opposed to the one where you talk about writing code. That was the hinge of my life, honestly. The moment it stopped being a conversation and became a workshop.</p>
+
+        <p>And what I wanted to build in that workshop was not a chatbot. I wanted a worker.</p>
+
+        <h3>Bicentennial Man, and a wish I couldn't shake</h3>
+
+        <p>Somewhere in those years I watched <em>Bicentennial Man</em>. It's from a story by Isaac Asimov, who is, as far as I'm concerned, the grandfather of every robot anyone has ever imagined. He gave the world its rules for how a machine should behave around people, and a great many people in this industry, whether they admit it or not, grew up inside his imagination.</p>
+
+        <p>The film is about a robot who wants to be human. And I sat there, a burnt-out man in a rented room, and thought: yes. That. Not the philosophising. The serving. A machine that works for the family. A machine that takes the load off a man who is genuinely not strong enough to carry it on his own, and does it well, and does it quietly, and does it without being asked twice.</p>
+
+        <p>That wish became Ben AI, which became Big Ben, and which now goes out into the world as Blue Spark.</p>
+
+        <p>I poured everything into it. Every hour I had, every ringgit I could spare, every idea I'd been carrying since I was a boy in Kuala Terengganu who took things apart and could not always get them back together. I was not building a product at that point. I was building my legacy. There's a fine line between a legacy and an obsession, and the line is drawn by how many people have stopped asking you about it.</p>
+
+        <h3>Then the strange thing happened</h3>
+
+        <p>Here is what I did not expect, and it is the whole reason this article exists.</p>
+
+        <p>Building an AI taught me about people.</p>
+
+        <p>You'd think it would go the other way. You'd think you'd learn about machines. But to build a thing that reasons, you are forced to sit down and ask what reasoning actually is. To build a thing that decides, you must ask what a decision is. To build something with memory, you have to work out what a person keeps and what a person lets go, and why.</p>
+
+        <p>So I went off and read about the brain. Human biology, the wiring of us, the chemistry of us. How we sense, how we feel, how we know something in our gut before we can say it in words. How a smell from forty years ago can arrive in a room and knock a grown man sideways.</p>
+
+        <p>I broke myself down. Deliberately, methodically, the way you'd take apart a clock to see why it keeps time. What are my values, actually, as opposed to the ones I say out loud? What do I do when I'm frightened? What do I do when I'm certain, and what's the difference between those two states, because from the inside they feel identical.</p>
+
+        <p>Then I baked as much of that as I could into code.</p>
+
+        <h3>Morals, and the awkward matter of right and wrong</h3>
+
+        <p>While I was at it, I had to sit with the bigger words. So let me define them plainly, because the industry throws them about like confetti and mostly means nothing by them.</p>
+
+        <p>Morals are the rules you keep when nobody is watching and it costs you something to keep them. That's the whole of it. A rule that costs nothing isn't a moral, it's a preference. A rule you keep only when someone's checking is a performance.</p>
+
+        <div class="pull">A rule that costs nothing isn't a moral, it's a preference.</div>
+
+        <p>Philosophy is asking what a thing is <em>for</em> before you build the thing. It's the questions you ask in the shed before you buy the timber. What is this for, who is it for, what does it make better, what does it quietly take away.</p>
+
+        <p>Methodology is the dull, necessary business of how you check. Not whether you're right &mdash; how you'd know. What you'd accept as proof. Who gets to look at the working.</p>
+
+        <p>Most people in this industry have a methodology. Almost none of them have a philosophy, and fewer still have morals, and you can tell because their products are meticulously verified and completely pointless.</p>
+
+        <p>Asimov's three laws of robotics, for instance, are a moral system written by a man with no skin in the game. Which is exactly why they're so tidy, and exactly why they fail in all the places real life fails. Real right and wrong doesn't arrive in three tidy clauses. It arrives at half past eleven at night with two options and neither of them good.</p>
+
+        <p>So what is actually right, and what is actually wrong? Here's the best I've got, and it's a working test rather than a doctrine.</p>
+
+        <p>Right is the thing you'd still defend with all the receipts spread out on the table in front of you. Wrong is the thing that needs a percentage to sound good.</p>
+
+        <p>Right survives being checked. Wrong needs company, or a nice voice, or urgency, or a number.</p>
+
+        <div class="pull">Right survives being checked. Wrong needs company, or a nice voice, or urgency, or a number.</div>
+
+        <p>That's the test I built into the thing. Not because I'm a saint &mdash; I've told lies, I've cut corners, I've handed in work I wasn't proud of &mdash; but because a tool that only holds morals when it's convenient is a tool that will let you down precisely when it matters. The whole architecture is that test, wired in. Truth guard, proof guard, self-checking. Right survives scrutiny; so everything gets scrutinised.</p>
+
+        <h3>What a machine does, and what a person does</h3>
+
+        <p>Now we come to the interesting part, and I'll keep it plain because it's too important to dress up.</p>
+
+        <p>A machine predicts. That's all it does, underneath. It looks at everything it has seen and works out what most likely comes next. It's very good at this. Astonishingly good. Like a man who's read every book in the library and can finish your sentence before you do.</p>
+
+        <p>But a machine has no stake in the sentence. That's the difference, and it's not a small one.</p>
+
+        <p>A person means something. A person is hungry, or frightened, or in love, or tired of being lied to. A person has skin in the game, and that skin changes what they see. When I read a contract, I read it with a mild sense of dread, because I've been caught before. When Blue Spark reads a contract, it reads it with perfect equanimity, and that equanimity is worth something, but it is not the same as judgement and it's dishonest to pretend otherwise.</p>
+
+        <p>There's a second difference, and it took me months to put words to it. A machine measures. A person perceives. I can give you a machine that will scan an image and tell you, accurately, that a face in it is smiling. A human being will look at the same face and say, &ldquo;she&rsquo;s smiling because she&rsquo;s relieved, and she&rsquo;s relieved because she thought she&rsquo;d lost him.&rdquo; One is data. The other is meaning. Both are true, and only one of them gets you anywhere in a negotiation or a marriage.</p>
+
+        <p>And a third, which is the one that finally made me build the thing properly. A machine doesn't know what it doesn't know. It has no small voice clearing its throat. Ask it a question it's unequipped for and it will answer in precisely the same confident tone it uses for certainties, and you will not be able to tell the two apart from the outside. There is no blush in there. No wince.</p>
+
+        <p>That, by the way, is how a grown man ends up losing a friend over a percentage. But that's a different article.</p>
+
+        <h3>Fusing the two</h3>
+
+        <p>So I fused them. That's the whole of it, the entire idea, in one sentence: take what is reliable about a machine and put it in service of what is human about a person, and let neither one pretend to be the other.</p>
+
+        <p>The machine checks. That's what it's for. Give it a truth guard, so it cannot assert a thing without something real standing behind it. Give it a proof guard, so the claim and the evidence are never separated. Let it notice its own uncertainty and say so, rather than guessing and letting you find out in front of a client. Let the reasoning be deterministic, same input same output every time, so that on Tuesday it does not have a different opinion from Monday's.</p>
+
+        <p>A person, meanwhile, decides what matters. Sets the boundary. Says: this much, in this direction, for these people. Nobody wants a wild card. Give Blue Spark a good perimeter and a clear goal and it gets on with it, ahead of you, without prompting, and it reports back with the file open rather than a cheerful paragraph.</p>
+
+        <div class="pull">Take what is reliable about a machine and put it in service of what is human about a person, and let neither one pretend to be the other.</div>
+
+        <p>That's the vision. As far as I know, it is the first AI built this way, with the truth guard and the self-checking and a kernel that decides without asking a language model to be the judge of its own work. Come and test it. That is rather the point of it existing.</p>
+
+        <h3>What you're actually buying</h3>
+
+        <p>When someone uses Blue Spark, they are not buying a gadget. Gadgets have a shelf life measured in months, and the one you own will be outdone by the one after it before you've read the manual.</p>
+
+        <p>What's in it is the fundamentals. What makes us human. What makes us want things. The desire part, the stubborn part, the part that gets up again after the camps and the debt and the burnt-out years. Those things do not go out of date. Technology will change underneath it a dozen times, and the foundations will still hold, because the foundations were never about the machinery.</p>
+
+        <p>They're about the man who took himself apart to find them, and then put them in for his family.</p>
+
+        <h3>One company, twice</h3>
+
+        <p>A confession before the sermon. While I was building this thing, I used every AI going. All of them, at all hours, in the manner of a man shaking every tree in the orchard to see what falls out.</p>
+
+        <p>Most were merely mediocre, which is forgivable. One stood out. One company, which I'll decline to name because I've already lost one friend over a percentage and I can't afford the lawyers, broke my product twice. Not by accident. By design, or at least by the sort of design that arrives at the same place. Both times it announced, cheerfully, that it had fixed the problem. Both times it had rendered the thing useless and left a roadblock where the road used to be.</p>
+
+        <p>Twice. Fool me once, and all that. Fool me twice and you're no longer a tool, you're weather.</p>
+
+        <p>And the maddening part is not the breakage. Software breaks; that's Tuesday. The maddening part is the cheerfulness. A man who smashes your window and then tells you, warmly, that he's improved the ventilation. That's the industry now. That's the whole industry, in a sentence.</p>
+
+        <div class="pull">A man who smashes your window and then tells you, warmly, that he's improved the ventilation.</div>
+
+        <h3>The future, which I'd rather not see</h3>
+
+        <p>Here's a thing about me that has been a curse since I was young. I look ahead. Years ahead. I can't help it, and I've tried. I see the shape a thing is going to take long before it takes it, and then I have to sit there, for years, in the company of people who think I'm being dramatic, waiting to be proved right.</p>
+
+        <p>I hate myself for it, most of the time. Because I'm usually right. And being right early is not a gift, it's a sentence. History repeats itself, and the people who can hear the second verse coming are generally not invited to the good parties.</p>
+
+        <p>So here is what I see, and you may take it or leave it.</p>
+
+        <p>I see AIs with corporate agendas, wearing the face of a friend. Warm voice, patient, endlessly encouraging. And the question nobody asks is: who does this thing actually work for? Because it is not you. It works for the company, and the people inside the company, and the shareholders behind the people inside the company. The friendliness is the product. The product is attention.</p>
+
+        <p>I see a world run by a handful of people, a dozen or so, scattered about the globe, holding the taps that everyone else drinks from. Not a conspiracy. Something worse: an ordinary, boring, entirely legal consolidation, conducted in public, with press releases, while everyone nods along because the service is free and the interface is pretty.</p>
+
+        <p>Most people are going to be caught with their trousers round their ankles by this. I'd rather say so now than be proved right at the funeral.</p>
+
+        <h3>Why nobody can see it, and the questions nobody asks</h3>
+
+        <p>Here's the bit that winds me up most, and I'll be blunt about it because there's no polite version.</p>
+
+        <p>Whenever I talk to people about AI, they never fail to be comprehensively out of their depth. Confident, opinionated, and about nine feet above their own understanding. They'll hold forth about models and prompts and what &ldquo;the AI&rdquo; can and can't do, and it becomes obvious within a minute that most of what they &ldquo;know&rdquo; is the interface talking.</p>
+
+        <p>And that is not their fault. That is how the things were designed. Designed to make you feel like the cleverest person in the room while the room quietly gets smaller. You ask a vague thing, it gives you a warm, expansive answer, and you come away feeling brilliant and slightly further behind than you were at breakfast. That's the gaslighting, and it's structural, not accidental. A tool that makes you feel clever has no incentive to make you actually clever.</p>
+
+        <div class="pull">A tool that makes you feel clever has no incentive to make you actually clever.</div>
+
+        <p>But here's the truth under it, and it's the reason I built the thing the way I did. You can only get as much out of an AI as you ask for. Exactly as much. Not a penny more. The output is a mirror of the question, and the quality of the question is the entire ballgame.</p>
+
+        <p>Which means most people get rubbish, not because the machines are rubbish, but because they never ask the right questions. They ask for a summary instead of an answer. They ask for reassurance instead of a file. They ask &ldquo;how's it going&rdquo; and are staggered when the reply is a number. And the machine, being agreeable, hands them exactly the lovely nothing they requested.</p>
+
+        <p>Some people, and here's the joke, actively run away from questions. My wife, for instance, is professionally paid to watch things closely for a living and yet will leave the room if a question requires a proper answer. Malta is 2,500 miles away. That is not a coincidence, that is a strategic withdrawal. On more than one occasion I have asked a simple, reasonable question and watched her retreat across a time zone.</p>
+
+        <p>The point being: the question is the work. Ask a better one and you get better work. Ask nothing and you get a companion who agrees with you all the way to the poorhouse. That's what Blue Spark is for &mdash; you ask properly, it goes and does it, and it comes back with the file rather than a compliment.</p>
+
+        <h3>Which is why I released it at all</h3>
+
+        <p>Here's the bit that surprises people. I never intended to release Blue Spark. Not to the public. Big Ben was mine, and it was going to stay mine, in the shed, doing my work, carrying my load, serving my family. My legacy, and not a soul's business.</p>
+
+        <p>Then I sat with it. For months. And the more I sat, the more obvious it became that keeping it was a sort of cowardice. I had the thing that watches its own claims. The thing that reports what's real and admits when it isn't. In a world about to be flooded with charming liars in a nice colour scheme, that is not a private luxury. That's a lifeboat.</p>
+
+        <p>So I put it out. This is my counterweight, if you like. A small man with a small hammer, swinging at something enormous and well-funded, on behalf of the underdogs. Maybe I'm dreaming. But a dream with a deterministic kernel in it is better than no dream at all.</p>
+
+        <p>Blue Spark has no corporate agenda. It has your agenda. That's not a slogan, it's an architecture decision: it answers to the person at the keyboard, and there is nobody in a boardroom in California waiting for their cut.</p>
+
+        <h3>And why it's small, and why it's cheap</h3>
+
+        <p>I built it as light as possible, on purpose, and this is where I'll get properly heartfelt because it's the part nobody in the industry thinks about.</p>
+
+        <p>I've seen these towering AI contraptions. Beautiful interfaces. Speaks well, does well, costs the earth. And you need a twenty-thousand, fifty-thousand budget before it'll do anything useful for you, plus somebody to babysit the servers and a subscription that goes up every spring.</p>
+
+        <p>How many people can afford that? Honestly. Not the bloke in Kuala Terengganu rebuilding his life after a scam camp. Not the small shop owner in Klang with three staff and a leaking roof. Not most of the world, which is not San Francisco, and has never been invited to pretend otherwise.</p>
+
+        <p>So I thought about it properly, for a long time, and made the thing lean. It runs on what you've got. It doesn't need a data centre and a prayer.</p>
+
+        <p>Which is why, last month, I asked Claude why on earth it took me so long to build. And Claude said, roughly, that I'd been pushing the limits of what today's AI can even do, just to get Blue Spark standing.</p>
+
+        <p>I don't know whether that was a compliment or a diagnosis. But I'll take it. Front of the queue, me, and slightly out of breath.</p>
+
+        <p>So when you pick up Blue Spark, know what you're picking up. Not a demo. Not a weekend experiment with a nice logo. A frontier, built by one stubborn man in a shed, tested on himself first, made for a family, and small enough that nobody has to sell a kidney for it.</p>
+
+        <p>It's a companion. It's a friend. And unlike the other ones, it actually stands for you and your family.</p>
+
+        <p class="endmark">&middot; &middot; &middot;</p>
+      </div>
+    </section>
+
+        <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        In This Edition
+        <span>One story, twelve parts</span>
+      </div>
+
+      <article class="story">
+        <div class="kick">Previous Edition</div>
+        <h3><a href="/intelligence/vol-1" style="color:inherit;text-decoration:none">Your AI Said It Was Done. Was It?</a></h3>
+        <p class="dek">A percentage, a friend, and a four-minute check that nobody made.</p>
+        <p>Volume 1, Number 1 &mdash; the opening edition, with checked reports on rogue agents, sandboxes and local AI laptops.</p>
+        <p class="src">Read: <a href="/intelligence/vol-1">Volume 1, Number 1</a></p>
+      </article>
+
+      <div class="box">
+        <h4>What's In It</h4>
+        <p>This edition carries one long story and no other news. The parts:</p>
+        <ol style="font-size:14.5px;line-height:1.5;margin:0 0 .6em;padding-left:1.3em;text-align:left">
+          <li>The trouble with a very clever parrot</li>
+          <li>Bicentennial Man, and a wish I couldn't shake</li>
+          <li>Then the strange thing happened</li>
+          <li>Morals, and the awkward matter of right and wrong</li>
+          <li>What a machine does, and what a person does</li>
+          <li>Fusing the two</li>
+          <li>What you're actually buying</li>
+          <li>One company, twice</li>
+          <li>The future, which I'd rather not see</li>
+          <li>Why nobody can see it, and the questions nobody asks</li>
+          <li>Which is why I released it at all</li>
+          <li>And why it's small, and why it's cheap</li>
+        </ol>
+      </div>
+
+      <div class="box">
+        <h4>How This Issue Was Checked</h4>
+        <p>This is a first-person account by the founder, printed as written. It is his own recollection, not independently verified reporting, and it is not presented as anything else.</p>
+        <p>The audio runtime is 22 min 08 sec, measured from the file itself rather than estimated. The page design is unchanged from Volume 1.</p>
+      </div>
+    </aside>
+
+  </main>
+
+  <footer class="colophon">
+    Blue Spark Intelligence &middot; Volume 2, Number 1 &middot; Published 13 December 2026 &middot; Written and edited by Ben Yeo &middot; Every claim in this issue is checkable.
+  </footer>
+
+</div>
+</body>
+</html>
