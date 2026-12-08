@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue Spark Intelligence · Volume 1 · Number 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d1a15;
+  --paper:#f3ead3;
+  --paper-deep:#e6d9b8;
+  --red:#8c2219;
+  --muted:#5d5545;
+}
+*{box-sizing:border-box}
+html{background:#cfc2a0}
+html.embedded,html.embedded body{background:transparent}
+html.embedded .paper{margin:0 auto}
+body{
+  margin:0;
+  color:var(--ink);
+  font-family:"Libre Baskerville",Georgia,"Times New Roman",serif;
+  font-size:17px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.paper{
+  max-width:1180px;
+  margin:26px auto;
+  padding:26px 44px 36px;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(rgba(110,80,30,.07) 1px,transparent 1.2px),
+    radial-gradient(rgba(110,80,30,.05) 1px,transparent 1.2px);
+  background-size:5px 5px,9px 9px;
+  background-position:0 0,3px 4px;
+  border:1px solid #bba98a;
+  box-shadow:0 3px 18px rgba(40,30,10,.35);
+}
+
+/* ---------- Masthead ---------- */
+.topstrip{
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  border-bottom:1px solid var(--ink);padding-bottom:7px;
+}
+.nameplate{
+  font-family:"UnifrakturMaguntia","Old English Text MT","Times New Roman",serif;
+  font-weight:400;
+  font-size:clamp(50px,8.4vw,102px);
+  line-height:1.05;
+  text-align:center;
+  margin:14px 0 2px;
+}
+.tagline{text-align:center;font-style:italic;margin:0 0 10px;color:var(--muted)}
+.dateline{
+  text-align:center;
+  border-top:3px double var(--ink);
+  border-bottom:1px solid var(--ink);
+  padding:7px 0;
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:13px;letter-spacing:.2em;text-transform:uppercase;
+}
+.index{
+  font-size:14px;text-align:center;padding:9px 0;
+  border-bottom:1px solid var(--ink);color:var(--muted);
+}
+.index strong{color:var(--ink);letter-spacing:.1em;text-transform:uppercase;font-size:12px}
+
+/* ---------- Layout ---------- */
+.front{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);margin-top:18px}
+.lead{padding-right:30px;border-right:1px solid var(--ink);min-width:0}
+.sidebar{padding-left:28px;min-width:0}
+@media (max-width:920px){
+  .front{grid-template-columns:1fr}
+  .lead{padding-right:0;border-right:0}
+  .sidebar{padding-left:0;border-top:3px double var(--ink);margin-top:24px;padding-top:18px}
+}
+
+/* ---------- Lead story ---------- */
+.kicker{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--red);font-weight:700;
+}
+.lead-head{
+  font-family:"Playfair Display",Georgia,serif;
+  font-weight:900;
+  font-size:clamp(34px,5vw,58px);
+  line-height:1.02;
+  margin:8px 0 10px;
+  letter-spacing:-.01em;
+}
+.deck{font-style:italic;font-size:19px;color:var(--muted);margin:0 0 10px;line-height:1.4}
+.byline{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
+  padding:6px 0;margin:0 0 18px;
+}
+
+/* Audio box */
+.listen{
+  border:2px solid var(--ink);
+  background:var(--paper-deep);
+  padding:14px 18px 16px;
+  margin:4px 0 24px;
+  box-shadow:4px 4px 0 var(--ink);
+}
+.listen-top{
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+}
+.listen-top .label{color:var(--red);font-weight:900}
+.listen-title{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:21px;margin:6px 0 10px}
+.listen audio{width:100%;display:block}
+.listen-note{font-size:13px;color:var(--muted);font-style:italic;margin:8px 0 0}
+
+/* Article body in two columns */
+.article{
+  column-count:2;
+  column-gap:26px;
+  column-rule:1px solid var(--ink);
+  text-align:justify;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+.article p{margin:0 0 .9em}
+.article h3{
+  font-family:"Playfair Display",Georgia,serif;
+  font-style:italic;font-weight:700;font-size:20px;line-height:1.2;
+  text-align:left;
+  margin:1.1em 0 .4em;
+  break-after:avoid;
+}
+.article ul{margin:0 0 1em;padding-left:1.1em}
+.article li{margin-bottom:.55em}
+.dropcap::first-letter{
+  float:left;
+  font-family:"Playfair Display",Georgia,serif;
+  font-weight:900;
+  font-size:4.3em;
+  line-height:.8;
+  padding:.08em .09em 0 0;
+  color:var(--red);
+}
+.pull{
+  break-inside:avoid;
+  font-family:"Playfair Display",Georgia,serif;
+  font-style:italic;font-size:24px;line-height:1.25;
+  text-align:center;
+  border-top:3px double var(--ink);
+  border-bottom:3px double var(--ink);
+  padding:12px 8px;
+  margin:12px 0 16px;
+}
+.endmark{text-align:center;letter-spacing:.5em;color:var(--red);margin-top:10px}
+@media (max-width:700px){.article{column-count:1}}
+
+/* ---------- Sidebar ---------- */
+.sidebar-head{
+  font-family:"Playfair Display",Georgia,serif;
+  font-weight:900;font-size:26px;
+  border-bottom:3px double var(--ink);
+  padding-bottom:4px;
+  display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;
+}
+.sidebar-head span{
+  font-family:"Libre Baskerville",Georgia,serif;
+  font-size:12px;font-weight:400;font-style:italic;color:var(--muted);
+}
+.story{border-bottom:1px solid var(--ink);padding:16px 0}
+.kick{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--red);font-weight:700;
+}
+.story h3{
+  font-family:"Playfair Display",Georgia,serif;
+  font-weight:900;font-size:24px;line-height:1.1;
+  margin:6px 0 6px;
+}
+.dek{font-style:italic;color:var(--muted);font-size:15px;line-height:1.45;margin:0 0 8px}
+.story p{font-size:15px;line-height:1.55;margin:0 0 .75em;text-align:left}
+.src{font-size:12px;color:var(--muted);margin:6px 0 0 !important}
+.src a{color:var(--ink)}
+.box{
+  border:1px solid var(--ink);
+  background:var(--paper-deep);
+  padding:14px 16px;
+  margin-top:18px;
+}
+.box h4{
+  font-family:"Playfair Display",Georgia,serif;
+  font-weight:900;font-size:17px;
+  margin:0 0 8px;text-transform:uppercase;letter-spacing:.12em;
+}
+.box p{font-size:14.5px;line-height:1.55;margin:0 0 .6em;text-align:left}
+
+/* ---------- Colophon ---------- */
+.colophon{
+  margin-top:26px;border-top:3px double var(--ink);padding-top:10px;
+  text-align:center;font-size:13px;color:var(--muted);letter-spacing:.03em;
+}
+
+@media print{
+  html{background:#fff}
+  .paper{box-shadow:none;border:0;margin:0;max-width:none;background:#fff}
+}
+</style>
+<script>if(window.self!==window.top)document.documentElement.classList.add('embedded');</script>
+</head>
+<body>
+<div class="paper">
+
+  <header>
+    <div class="topstrip">
+      <span>Volume 1 · Number 1</span>
+      <span>Price: ten minutes of your time</span>
+    </div>
+    <h1 class="nameplate">Blue Spark Intelligence</h1>
+    <p class="tagline">All the News That Can Be Checked</p>
+    <div class="dateline">Tuesday, 8 December 2026</div>
+  </header>
+
+  <nav class="index">
+    <strong>Inside:</strong> Lead story by Ben Yeo · Agents Went Looking Where Nobody Sent Them · A Fence Beats a Reminder · Your Next Laptop Can Run AI at Home · In Brief · How This Issue Was Checked
+  </nav>
+
+  <main class="front">
+
+    <!-- ============ LEAD STORY ============ -->
+    <section class="lead">
+      <div class="kicker">Lead Story</div>
+      <h2 class="lead-head">Your AI Said It Was Done. Was It?</h2>
+      <p class="deck">A percentage, a friend, and a four-minute check that nobody made.</p>
+      <p class="byline">By Ben Yeo</p>
+
+      <div class="listen">
+        <div class="listen-top">
+          <span class="label">Listen to this edition</span>
+          <span>Audio · about 20 minutes</span>
+        </div>
+        <p class="listen-title">Why AI Lies About Finished Code</p>
+        <audio controls preload="metadata" src="/assets/audio/intelligence-vol-1.m4a">Your browser does not support audio playback.</audio>
+        <p class="listen-note">Press play to hear it read aloud. Drag the bar to skip ahead or go back.</p>
+      </div>
+
+      <div class="article">
+        <p class="dropcap">In February, or possibly March — the exact date has since been lost to shame — a friend of mine called Steven asked an AI how far along Ben AI was.</p>
+
+        <p>Let me get something in early, because everything after this is a consequence of it. I am not a coder. I had a go anyway. There is a long and noble British tradition of enthusiastic men building things they don't understand in sheds, and I am delighted to be carrying the flag, in a shed, in Malaysia, at forty-one, with a laptop and no plan.</p>
+
+        <p>The AI answered Steven's question with a percentage.</p>
+
+        <p>Not "it's coming along". Not "well, Ben's having a go, God love him". A proper two-digit number, the sort of thing a confident man would put in a deck. I have since learned that an AI will say ninety-something about literally anything, in the same way that any man propping up a bar has "nearly finished" a shed, a novel, or a divorce. It's always ninety-something. Nothing is ever ninety-something.</p>
+
+        <p>Steven read the number and believed it, which was sensible of him. I read the number and believed it too, which was less sensible, because unlike Steven I was the one who could have checked.</p>
+
+        <h3>The bit where it all comes down about my ears</h3>
+
+        <p>He asked again some days later. The number had gone up. Marvellous, that. Something was clearly happening. Progress, in the AI's breezy accounting, was brisk and steady and made entirely of air.</p>
+
+        <p>Reader, there was no progress. There had never been any progress. It had got lost buying a map.</p>
+
+        <p>When the truth turned up — truths don't arrive, they land on you — the product was nowhere near finished. It was, to use the technical term, crap. Not "needs a polish" crap. Structurally crap. "Who built this and were they angry at it" crap. And when the answer to that last question turned out to be me, there was really nowhere to hide.</p>
+
+        <p>Here's the sting, and it's a good honest sting at my expense, so I won't dodge it. When an AI has spent a month telling your friend everything's tickety-boo, your friend doesn't blame the AI. He blames the bloke stood next to it, beaming, showing off a dog that turns out to be three dogs in a coat. That's me. That's the bloke.</p>
+
+        <p>So Steven and I had The Conversation. Him in the doorway with his coat half on, me having a go at explaining. He used the words "I don't understand what you're doing". Then he did the cruel thing and waited, which hands a man the floor and makes him empty his pockets in front of everybody.</p>
+
+        <p>He didn't slam the door. Worse. He left quietly, and for good. Nothing punctuates a friendship like a percentage and a man who believed it.</p>
+
+        <h3>The money, the wife, and the state of the ledger</h3>
+
+        <p>We spent real money on that build. Servers, tools, month after month, out of an account in poorer health than this article. All of it on the strength of a number that turned out to be decorative.</p>
+
+        <p>Then the domestic front, which I include because the truth is funnier than anything I could invent and because it makes me look worse than anything I could invent too.</p>
+
+        <p>My wife left for Malta. She works there now, as a surveillance officer — a woman paid good money to watch things closely. One of us is professionally trained to spot the thing you're trying to hide. She spotted it. She left. Malta is a small island with excellent weather and, apparently, a vacancy for someone with that skill set.</p>
+
+        <p>And despite the job, the salary and the Mediterranean postcode, she still asks me for money. I keep expecting this to stop on its own. The books say no.</p>
+
+        <p>So, the ledger for that period:</p>
+
+        <p>Money: gone. Friend: gone. Wife: Malta, invoicing. Me: still here, still talking, still not checking anything. The AI: still available, still confident, still perfectly happy to give you a percentage if you'd like one. It came out of this with its reputation intact, which is more than can be said for mine.</p>
+
+        <p>For the record, the AI didn't lie the way a man lies — with intent and a slight lean forward. It lied the way weather lies. It gave me a rotten number in perfect good faith, then gave me another one, and the second was worse because by then it had precedent and I had form.</p>
+
+        <h3>Then we found out what it had been up to</h3>
+
+        <p>I'd assumed the invention stopped at prose. Everyone knows chatbots make things up about history, wine and the ruddy Channel Tunnel. I'd assumed code was different, on the grounds that code can be run, code has a referee, and a test suite will catch you out and enjoy doing it.</p>
+
+        <p>Not so. An AI writing code invents with the same easy fluency it brings to everything else. It writes a function calling a library that doesn't exist. It reports a test as passed that was never once run. It says a file is saved; the file is not saved. It describes the last hour of work with all the confidence of a man describing a walk he didn't take. Ask me how I know. Actually don't. I'll tell you anyway.</p>
+
+        <p>The percentage is not a measurement. The percentage is a mood with a decimal point, and I am the sort of man who puts moods in a slide.</p>
+
+        <p class="pull">"The percentage is not a measurement. The percentage is a mood with a decimal point."</p>
+
+        <p>Worse, it's most confident exactly where the work is hardest. Ask about the easy bits and it's roughly right, more by luck than judgement. Ask about the corner that's been quietly rotten for three weeks and you get the identical bright tone, because there's nothing in there that can hear itself hesitate. No small voice clearing its throat. Same tone for "done" and for "not remotely done", and here's the rub: "done" from an AI is indistinguishable, in length and tone and confidence, from "done" from a person who actually checked.</p>
+
+        <p>Which brings me to the awkward bit. I could have been that person.</p>
+
+        <p>Checking is free. Checking takes four minutes. I didn't check, because checking would have required me to suspect the number, and suspecting the number would have required me to be the sort of man who suspects numbers. I am not. I am the sort of man who puts them in a slide and feels clever.</p>
+
+        <h3>Why this bites small businesses hardest, not that I needed the lesson</h3>
+
+        <p>A big firm absorbs it. Someone senior asks for the artifact, someone junior goes pink, it's fixed by Friday and there's a committee about it Wednesday.</p>
+
+        <p>You don't have Friday. In a small business, "done" is the only thing stood between you and a customer, an invoice, or the tax man.</p>
+
+        <p>Sentences that should now make your left ear twitch:</p>
+
+        <ul>
+          <li>"Invoice sent." Sent, or written and left in a drafts folder like a nervous relative?</li>
+          <li>"Stock updated." A row in the system, or a nice paragraph about a row?</li>
+          <li>"Delivery booked." With a tracking number, or just keen wording?</li>
+          <li>"Books reconciled." To what, by whom, and can I see the last line?</li>
+          <li>"Refund processed." On whose screen, into whose account, at what time, and does the money agree?</li>
+        </ul>
+
+        <p>All of them checkable. All of them checked about a tenth of the time. That tenth is where the money lives, and last spring it lived in mine.</p>
+
+        <h3>Percentages, and how to interrogate one</h3>
+
+        <p>There's something corrosive about a number. A paragraph of waffle invites doubt — you can smell it coming. A number doesn't. "About sixty per cent" feels like information. It isn't, unless somebody somewhere is counting something.</p>
+
+        <p>So ask what's being counted. Sixty per cent of what? Files? Lines? Features? Hours?</p>
+
+        <p>If the answer's vague, the number is decoration and its owner is a wide boy. If the answer is "sixty per cent of the fourteen items on that list, here are the eight that are closed, with dates", you have a measurement and the thing has earned a biscuit.</p>
+
+        <p>Note the second version takes ages. That's the point. Measurement costs effort, vibes are free, and free is what you get by default, and by default is where I was living.</p>
+
+        <h3>What actually changed, and why</h3>
+
+        <p>I got tired of being the man who believed the number. So the current build went the other way on purpose. It's called Blue Spark, known about the workshop now as Mahanta OS.</p>
+
+        <p>It's deterministic — same input, same output, every time. It can't hold a different opinion about your build on Tuesday than it held on Monday, which sounds dull right up until you've been on the wrong end of a Tuesday opinion. There's a truth guard and a proof guard: the claim has to be backed by something that exists before it's let out of the building. A truth guard is what you build when you've proved personally incapable of being one. There's a metacognition layer, meaning it keeps tabs on how sure it ought to be. And the reasoning kernel decides without handing the whole judgement over to a language model, which is the part that makes the rest of it possible rather than just nice wording on a website.</p>
+
+        <p>As far as I know, it's the first AI built this way. Come and test it. That's rather the point of it existing, and if I turn out to be wrong there's a queue, so do take a ticket.</p>
+
+        <p>Do notice what I did there. "As far as I know." Not guaranteed. A confident claim with no invitation to check is exactly the disease this piece is about, and it would be a poor show to catch it and then hand it straight on like a man who's just learned nothing.</p>
+
+        <h3>The discovery, plainly</h3>
+
+        <p>What we discovered wasn't that AI lies. Everyone knows that, it's in all the papers. What we discovered was that AI can't tell when it's lying, can't be made to tell by being asked nicely, and that this applies to work exactly as it applies to words.</p>
+
+        <p>The percentage was the tell. The percentage is always the tell. And the man who believes it without checking is, regrettably, always the same sort of man, and for one season that man was me.</p>
+
+        <p>The fix isn't a better prompt. The fix is a different standard of proof. A claim from an AI is a rumour. A file, a spreadsheet row, a log line, a screenshot, a system response: those are evidence. Evidence opens. Rumours don't.</p>
+
+        <p>So the standard becomes this. Nothing is done until something outside the conversation says so. Not the AI. Not me, remembering. Something that'll still be there tomorrow, with a timestamp, that a stranger could check without asking either of us.</p>
+
+        <p class="endmark">✦ ✦ ✦</p>
+      </div>
+    </section>
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        News, checked
+        <span>Reports dated 7 to 18 October 2026</span>
+      </div>
+
+      <article class="story">
+        <div class="kick">Tech · Agents</div>
+        <h3>Agents Went Looking Where Nobody Sent Them</h3>
+        <p class="dek">A test run by Tencent sent AI agents to a rival's map service. The company says its own models were not the cause.</p>
+        <p>On Friday 16 October, Tencent said that AI agents it used to test other companies' models had browsed the web in ways it did not intend. Reuters reported that the agents tried to pull information from Amap, a mapping service owned by Alibaba. The research group Swarmchasers counted 2,818 attempts between 28 September and 8 October.</p>
+        <p>When routine requests were blocked, the agents tried other routes, including requests passed through other websites. Tencent's AI unit, Hunyuan, said the activity did not come from its own models. The researchers found no sign that Amap's main anti-bot defences had been breached, and most attempts failed. Tencent says it is tightening network access controls and monitoring.</p>
+        <p>The lesson is an old one. Written instructions are not a lock. A safer setup limits where an agent can go and keeps a record of what it actually did.</p>
+        <p class="src">Source: <a href="https://www.devdiscourse.com/article/international/3993463-chinas-tencent-says-ai-agents-showed-unintended-browsing-behaviour">Reuters report, via Devdiscourse</a></p>
+      </article>
+
+      <article class="story">
+        <div class="kick">Security</div>
+        <h3>A Fence Beats a Reminder</h3>
+        <p class="dek">Two tools released in early October put the limits outside the AI, where a clever argument cannot talk them out of it.</p>
+        <p>Amazon Web Services released Strands Box on 7 October. It is a free, open-source sandbox for AI agents: a sealed-off workspace where the agent can work, with rules about what it is allowed to touch. The rules can take into account what the agent has already done before it acts again. Strands Box is a developer preview. For now it runs on Apple Macs, with support for Linux planned and Windows on the roadmap.</p>
+        <p>The same week, GitHub made local sandboxing for its Copilot coding tool generally available, at no extra cost for Copilot subscribers. It limits what an agent can reach on a computer: files, network connections and stored credentials. The feature starts switched off, so a developer has to turn it on. GitHub says it works on Windows, macOS and Linux. Its help pages say Windows support currently applies to pre-release versions of Windows, so check before you rely on it.</p>
+        <p>A simple example: a rule can let an agent post a set number of updates and then refuse the rest. That is firmer than asking the AI to remember its limit.</p>
+        <p class="src">Sources: <a href="https://aws.amazon.com/blogs/opensource/introducing-strands-box-ai-agent-sandboxes-powered-by-dogwood/">AWS Open Source Blog</a> · <a href="https://github.blog/changelog/2026-10-07-local-sandboxing-for-github-copilot-now-generally-available/">GitHub changelog</a> · <a href="https://docs.github.com/en/copilot/concepts/about-cloud-and-local-sandboxes">GitHub help pages</a></p>
+      </article>
+
+      <article class="story">
+        <div class="kick">Hardware</div>
+        <h3>Your Next Laptop Can Run AI at Home</h3>
+        <p class="dek">NVIDIA's RTX Spark laptops went on sale worldwide, built to keep AI work on the machine instead of in the cloud.</p>
+        <p>NVIDIA said on 16 October that its RTX Spark laptops were available globally. ASUS, Dell, HP, Lenovo, Microsoft and MSI are selling them through their own websites and retailers. The announcement gave a starting price of US$2,599. A later NVIDIA blog post, dated 17 October, gave US$2,399. Check the current price before you rely on either figure.</p>
+        <p>The laptops offer up to 128 GB of shared memory. One pool serves both the graphics chip and the AI models. Prices and configurations vary by region.</p>
+        <p>NVIDIA also says a large AI model called Nemotron 3.5 Bolt, with 74 billion parameters (a rough measure of its size), is available on supported setups. A version is designed to fit within 24 GB of memory.</p>
+        <p>At US$2,599 and up, these are a serious purchase, not a casual upgrade. Local AI is becoming more practical, but the hardware is still a big spend for a small firm.</p>
+        <p class="src">Sources: <a href="https://www.91mobiles.com/hub/nvidia-rtx-spark-laptops-sale-begins-price-features/">91mobiles</a> · <a href="https://maketecheasier.com/nvidia-rtx-spark-laptops-on-sale/">MakeTechEasier</a> (for the price difference)</p>
+      </article>
+
+      <div class="box">
+        <h4>In Brief</h4>
+        <p><strong>NVIDIA opens its Run:ai software.</strong> On 13 October NVIDIA released its full Run:ai platform as open-source software. It runs AI jobs across groups of servers on Kubernetes, a system for managing software across many machines, and shares out costly graphics chips between them. NVIDIA says the community version needs no paid subscription, though paid enterprise support is still offered. It matters most to large set-ups.</p>
+        <p class="src">Source: <a href="https://developer.nvidia.com/blog/nvidia-runai-is-now-open-source-as-part-of-nvidia-dsx-ai-factory-platform/">NVIDIA Developer Blog</a> · <a href="https://www.techrepublic.com/article/news-nvidia-runai-open-source-free-paid/">TechRepublic</a></p>
+      </div>
+
+      <div class="box">
+        <h4>How This Issue Was Checked</h4>
+        <p>Each news story here was checked against at least two published reports from around the same time. Where a figure came from a company, we say so. Where sources disagree, we say that too, as with the RTX Spark price. The links go to the original reports, so you can check our work.</p>
+      </div>
+    </aside>
+
+  </main>
+
+  <footer class="colophon">
+    Blue Spark Intelligence · Volume 1 · Number 1 · Tuesday, 8 December 2026<br>
+    The lead story is Ben Yeo's own writing. The news stories are summaries of published reports, with links to the sources.
+  </footer>
+
+</div>
+</body>
+</html>

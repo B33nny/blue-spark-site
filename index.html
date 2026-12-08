@@ -182,11 +182,11 @@ a.brand { text-decoration: none; color: var(--ink); }
 .links a:hover { background: rgba(43,134,197,.08); color: var(--blue); }
 .links a[aria-current="page"] { color: var(--blue-text); font-weight: 600; }
 .links a.nav-cta { margin-top: .25rem; text-align: center; border: 1px solid var(--line); }
-@media (min-width: 900px) {
+@media (min-width: 1020px) {
   .menu-btn { display: none; }
-  .links, .links.open { display: flex; flex-direction: row; align-items: center; gap: clamp(.5rem, 1.8vw, 1.6rem); position: static;
+  .links, .links.open { display: flex; flex-direction: row; align-items: center; gap: clamp(.5rem, 1.6vw, 1.4rem); position: static;
     min-width: 0; padding: 0; background: none; border: 0; box-shadow: none; }
-  .links a { padding: .35rem .15rem; border-radius: 0; background: none !important; font-size: .95rem; }
+  .links a { padding: .35rem .15rem; border-radius: 0; background: none !important; font-size: .95rem; white-space: nowrap; }
   .links a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--blue); }
   .links a.nav-cta { margin: 0 0 0 .5rem; padding: .55rem 1.1rem; border-radius: 999px; box-shadow: none !important; }
 }
@@ -655,6 +655,137 @@ footer small { font-size: .85rem; }
 
 .page[hidden]{display:none}
 .stage-slot{display:contents}
+
+/* ---- Intelligence newspaper browser ---- */
+.hero.intel-hero { min-height: auto; padding-top: 1.2rem; padding-bottom: 1.6rem; }
+.intel-wrap { max-width: 102rem; padding: 0 clamp(0.75rem, 2vw, 1.5rem); }
+.intel-shell {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+@media (max-width: 1220px) {
+  .intel-shell { grid-template-columns: 1fr; }
+}
+.intel-sidebar {
+  position: sticky;
+  top: 1.5rem;
+  background: rgba(247, 244, 236, 0.94);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 1.15rem;
+  box-shadow: 0 16px 40px rgba(14, 42, 58, 0.06);
+}
+@media (max-width: 1220px) {
+  .intel-sidebar { position: static; }
+  .intel-list { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+}
+.intel-side-head {
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--line);
+}
+.intel-side-head h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  max-width: none;
+}
+.intel-side-head p {
+  margin-top: 0.2rem;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.intel-list {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+.intel-item {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+}
+.intel-item:hover {
+  border-color: rgba(43, 134, 197, 0.55);
+  box-shadow: 0 8px 20px rgba(14, 42, 58, 0.07);
+}
+.intel-item[aria-current="true"] {
+  background: #0e2a3a;
+  color: #eaf2ff;
+  border-color: #0e2a3a;
+  box-shadow: 0 12px 26px rgba(14, 42, 58, 0.18);
+}
+.intel-vol {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blue-text);
+}
+.intel-item[aria-current="true"] .intel-vol { color: var(--blue-bright); }
+.intel-head {
+  font-weight: 700;
+  font-size: 0.98rem;
+  line-height: 1.28;
+}
+.intel-sub {
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.38;
+}
+.intel-item[aria-current="true"] .intel-sub { color: rgba(234, 242, 255, 0.78); }
+.intel-side-note {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+.intel-stage {
+  min-width: 0;
+}
+.intel-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+  padding: 0.75rem 1.1rem;
+  border-radius: 14px;
+  background: rgba(247, 244, 236, 0.94);
+  border: 1px solid var(--line);
+}
+.intel-toolbar-meta {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.intel-open-link {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--blue-text);
+  text-decoration: none;
+}
+.intel-open-link:hover { text-decoration: underline; }
+.intel-frame {
+  width: 100%;
+  min-height: 980px;
+  border: 0;
+  display: block;
+  background: transparent;
+}
 </style>
 <script>document.documentElement.classList.add('js');</script>
 
@@ -670,7 +801,7 @@ footer small { font-size: .85rem; }
   </a>
   <nav aria-label="Main">
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links"><span>Menu</span></button>
-    <ul class="links" id="site-links"><li><a href="#/home">Home</a></li><li><a href="#/product">Product</a></li><li><a href="#/founding">Founding 500</a></li><li><a href="#/about">About us</a></li><li><a href="#/services">Services</a></li><li><a class="nav-cta" href="#/consultation">Book a consultation</a></li></ul>
+    <ul class="links" id="site-links"><li><a href="#/home">Home</a></li><li><a href="#/product">Product</a></li><li><a href="#/founding">Founding 500</a></li><li><a href="#/about">About us</a></li><li><a href="#/services">Services</a></li><li><a href="#/intelligence">Intelligence</a></li><li><a class="nav-cta" href="#/consultation">Book a consultation</a></li></ul>
   </nav>
 </div>
 
@@ -1846,10 +1977,50 @@ footer small { font-size: .85rem; }
 </section>
 
 </div>
+<div class="page" data-page="intelligence" hidden>
+
+<header class="hero short intel-hero">
+  <div class="stage-slot"></div>
+  <p class="eyebrow">BlueSpark™ Intelligence</p>
+  <h1><span class="l">All the news that</span><span class="l">can be <em>checked.</em></span></h1>
+  <p class="subline">Our broadsheet newspaper editions on trustworthy AI, safety fences, and local machines. Browse by volume in the sidebar.</p>
+</header>
+
+<section class="band" style="padding-top:1rem;" aria-labelledby="intel-editions-h">
+  <div class="wrap intel-wrap">
+    <div class="intel-shell">
+      <aside class="intel-sidebar" aria-label="Newspaper volumes">
+        <div class="intel-side-head">
+          <h2 id="intel-editions-h">Editions</h2>
+          <p>Select a volume to read</p>
+        </div>
+        <div class="intel-list" id="intel-list">
+          <button type="button" class="intel-item" data-vol="vol-1" data-src="/intelligence/vol-1" data-edition="Volume 1 · Number 1 · Tuesday, 8 December 2026" data-title="BlueSpark™ Intelligence · Volume 1" aria-current="true">
+            <span class="intel-vol">Volume 1 · No. 1 · 8 Dec 2026</span>
+            <span class="intel-head">Your AI Said It Was Done. Was It?</span>
+            <span class="intel-sub">Lead story by Ben Yeo · Plus checked reports on rogue agents, sandboxes, and local AI laptops</span>
+          </button>
+          <!-- Attach next volume underneath: copy the button above with data-vol="vol-2" and data-src="/intelligence/vol-2" -->
+        </div>
+        <p class="intel-side-note">New volumes appear underneath as each edition is published.</p>
+      </aside>
+
+      <div class="intel-stage">
+        <div class="intel-toolbar">
+          <span class="intel-toolbar-meta" id="intel-current-edition">Volume 1 · Number 1 · Tuesday, 8 December 2026</span>
+          <a class="intel-open-link" id="intel-open-full" href="/intelligence/vol-1" target="_blank" rel="noopener">Open full edition ↗</a>
+        </div>
+        <iframe id="intel-frame" class="intel-frame" title="BlueSpark™ Intelligence edition"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
 </main>
 
 <footer>
-  <ul class="foot-nav" aria-label="Footer"><li><a href="#/home">Home</a></li><li><a href="#/product">Product</a></li><li><a href="#/founding">Founding 500</a></li><li><a href="#/about">About us</a></li><li><a href="#/services">Services</a></li><li><a href="#/consultation">Book a consultation</a></li></ul>
+  <ul class="foot-nav" aria-label="Footer"><li><a href="#/home">Home</a></li><li><a href="#/product">Product</a></li><li><a href="#/founding">Founding 500</a></li><li><a href="#/about">About us</a></li><li><a href="#/services">Services</a></li><li><a href="#/intelligence">Intelligence</a></li><li><a href="#/consultation">Book a consultation</a></li></ul>
   <small>© 2026 BlueSpark™ · Your work stays on your machine.</small>
 </footer>
 
@@ -2014,7 +2185,7 @@ footer small { font-size: .85rem; }
 /* @@CHROME_JS_END */
 </script>
 <script>
-/* page switching: #/home  #/product  #/founding  #/about  #/services  #/consultation */
+/* page switching: #/home  #/product  #/founding  #/about  #/services  #/intelligence  #/consultation */
 (function () {
   const TITLES = {
     "home": "BlueSpark™ — The Autonomous AI Administrator you can trust",
@@ -2024,11 +2195,51 @@ footer small { font-size: .85rem; }
     "services": "BlueSpark™ — Services",
     "services-workflow-check": "BlueSpark™ — Workflow Check",
     "services-phone-app": "BlueSpark™ — Phone app",
+    "intelligence": "BlueSpark™ — Intelligence",
     "consultation": "BlueSpark™ — Book a consultation & Join the Founding 500"
   };
   const pages = [...document.querySelectorAll('.page')];
   const stage = document.querySelector('.stage');
   let current = 'home';
+
+  const intelFrame = document.getElementById('intel-frame');
+  const intelEditionEl = document.getElementById('intel-current-edition');
+  const intelOpenEl = document.getElementById('intel-open-full');
+  const intelBtns = [...document.querySelectorAll('.intel-item')];
+  let activeVolSrc = null;
+
+  function resizeIntelFrame() {
+    if (!intelFrame) return;
+    try {
+      const doc = intelFrame.contentDocument;
+      if (!doc) return;
+      const h = Math.max(doc.documentElement.scrollHeight, doc.body ? doc.body.scrollHeight : 0);
+      if (h > 400) intelFrame.style.height = (h + 24) + 'px';
+    } catch (e) {}
+  }
+  if (intelFrame) {
+    intelFrame.addEventListener('load', () => {
+      resizeIntelFrame();
+      setTimeout(resizeIntelFrame, 350);
+    });
+    window.addEventListener('resize', () => {
+      if (current === 'intelligence') resizeIntelFrame();
+    });
+  }
+
+  function selectIntelVol(volId) {
+    if (!intelBtns.length || !intelFrame) return;
+    const btn = intelBtns.find(b => b.dataset.vol === volId) || intelBtns[0];
+    intelBtns.forEach(b => b.setAttribute('aria-current', String(b === btn)));
+    const src = btn.dataset.src || '/intelligence/vol-1';
+    if (activeVolSrc !== src) {
+      activeVolSrc = src;
+      intelFrame.src = src;
+    }
+    if (intelEditionEl && btn.dataset.edition) intelEditionEl.textContent = btn.dataset.edition;
+    if (intelOpenEl) intelOpenEl.href = src;
+    if (btn.dataset.title) document.title = btn.dataset.title;
+  }
 
   function selectTrack(track) {
     if (!['enterprise', 'founding', 'newsletter'].includes(track)) track = 'enterprise';
@@ -2040,7 +2251,7 @@ footer small { font-size: .85rem; }
     });
   }
 
-  function show(name, scroll, track) {
+  function show(name, scroll, track, vol) {
     if (!TITLES[name]) name = 'home';
     current = name;
     pages.forEach(p => { p.hidden = p.dataset.page !== name; });
@@ -2055,19 +2266,23 @@ footer small { font-size: .85rem; }
     if (name === 'consultation' && track) {
       selectTrack(track);
     }
+    if (name === 'intelligence') {
+      selectIntelVol(vol);
+    }
     /* ensure newly visible reveal elements animate in smoothly */
     document.querySelectorAll('.page[data-page="' + name + '"] .reveal').forEach(el => el.classList.add('in'));
     if (scroll !== false) window.scrollTo(0, 0);
   }
 
   function parseRoute(rawHash) {
-    const m = (rawHash || '').match(/^#\/([\w-]+)(?:\?track=(\w+))?/);
-    return { page: m ? m[1] : 'home', track: m && m[2] ? m[2] : null };
+    const m = (rawHash || '').match(/^#\/([\w-]+)(?:\?([^#]+))?/);
+    const params = new URLSearchParams(m && m[2] ? m[2] : '');
+    return { page: m ? m[1] : 'home', track: params.get('track'), vol: params.get('vol') };
   }
 
   function fromHash() {
     const r = parseRoute(location.hash);
-    show(r.page, true, r.track);
+    show(r.page, true, r.track, r.vol);
   }
 
   window.addEventListener('hashchange', fromHash);
@@ -2078,12 +2293,19 @@ footer small { font-size: .85rem; }
       selectTrack(tab.dataset.track);
       return;
     }
+    const intelBtn = e.target.closest('.intel-item');
+    if (intelBtn) {
+      const vol = intelBtn.dataset.vol;
+      selectIntelVol(vol);
+      try { history.pushState(null, '', '#/intelligence?vol=' + encodeURIComponent(vol)); } catch (err) {}
+      return;
+    }
     const a = e.target.closest('a[href^="#/"]');
     if (!a) return;
     e.preventDefault();
     const href = a.getAttribute('href');
     const r = parseRoute(href);
-    show(r.page, true, r.track);
+    show(r.page, true, r.track, r.vol);
     try { history.pushState(null, '', href); } catch (err) {}
   });
 
