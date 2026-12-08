@@ -23,6 +23,10 @@
 /roadmap.html /product 301
 /enterprise /product 301
 /enterprise.html /product 301
+/pricing / 301
+/pricing.html / 301
+/legal/privacy /legal 301
+/legal/privacy.html /legal 301
 
 # --- Community nav → latest issue (302 temporary, update with each new issue) ---
 # The nav bar links to /community; this sends visitors straight to the broadsheet.
