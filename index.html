@@ -657,15 +657,15 @@ footer small { font-size: .85rem; }
 .stage-slot{display:contents}
 
 /* ---- Intelligence newspaper browser ---- */
-.hero.intel-hero { min-height: auto; padding-top: 1.5rem; padding-bottom: 2.2rem; }
-.intel-wrap { max-width: 92rem; }
+.hero.intel-hero { min-height: auto; padding-top: 1.2rem; padding-bottom: 1.6rem; }
+.intel-wrap { max-width: 102rem; padding: 0 clamp(0.75rem, 2vw, 1.5rem); }
 .intel-shell {
   display: grid;
-  grid-template-columns: minmax(250px, 300px) minmax(0, 1fr);
-  gap: clamp(1.25rem, 3vw, 2.25rem);
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 1.25rem;
   align-items: start;
 }
-@media (max-width: 960px) {
+@media (max-width: 1220px) {
   .intel-shell { grid-template-columns: 1fr; }
 }
 .intel-sidebar {
@@ -674,11 +674,12 @@ footer small { font-size: .85rem; }
   background: rgba(247, 244, 236, 0.94);
   border: 1px solid var(--line);
   border-radius: 20px;
-  padding: 1.35rem;
+  padding: 1.15rem;
   box-shadow: 0 16px 40px rgba(14, 42, 58, 0.06);
 }
-@media (max-width: 960px) {
+@media (max-width: 1220px) {
   .intel-sidebar { position: static; }
+  .intel-list { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 }
 .intel-side-head {
   padding-bottom: 0.85rem;
