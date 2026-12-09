@@ -72,14 +72,15 @@ body{
 .index strong{color:var(--ink);letter-spacing:.1em;text-transform:uppercase;font-size:12px}
 
 /* ---------- Layout ---------- */
-.front{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);margin-top:18px}
-.lead{padding-right:30px;border-right:1px solid var(--ink);min-width:0}
-.sidebar{padding-left:28px;min-width:0}
-@media (max-width:920px){
-  .front{grid-template-columns:1fr}
-  .lead{padding-right:0;border-right:0}
-  .sidebar{padding-left:0;border-top:3px double var(--ink);margin-top:24px;padding-top:18px}
+.front{display:block;margin-top:18px}
+.lead{min-width:0}
+.sidebar{
+  margin-top:40px;padding-top:22px;
+  border-top:3px double var(--ink);
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;
 }
+.sidebar .sidebar-head,.sidebar .box-wide{grid-column:1 / -1}
+@media (max-width:780px){.sidebar{grid-template-columns:1fr}}
 
 /* ---------- Lead story ---------- */
 .kicker{
@@ -123,7 +124,7 @@ body{
 
 /* Article body in two columns */
 .article{
-  column-count:2;
+  column-count:3;
   column-gap:26px;
   column-rule:1px solid var(--ink);
   text-align:justify;
@@ -160,6 +161,7 @@ body{
   margin:12px 0 16px;
 }
 .endmark{text-align:center;letter-spacing:.5em;color:var(--red);margin-top:10px}
+@media (max-width:1150px){.article{column-count:2}}
 @media (max-width:700px){.article{column-count:1}}
 
 /* ---------- Sidebar ---------- */
