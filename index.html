@@ -660,26 +660,16 @@ footer small { font-size: .85rem; }
 .hero.intel-hero { min-height: auto; padding-top: 1.2rem; padding-bottom: 1.6rem; }
 .intel-wrap { max-width: 102rem; padding: 0 clamp(0.75rem, 2vw, 1.5rem); }
 .intel-shell {
-  display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
-  gap: 1.25rem;
-  align-items: start;
-}
-@media (max-width: 1220px) {
-  .intel-shell { grid-template-columns: 1fr; }
+  display: block;
 }
 .intel-sidebar {
-  position: sticky;
-  top: 1.5rem;
+  position: static;
+  margin-top: 2.25rem;
   background: rgba(247, 244, 236, 0.94);
   border: 1px solid var(--line);
   border-radius: 20px;
   padding: 1.15rem;
   box-shadow: 0 16px 40px rgba(14, 42, 58, 0.06);
-}
-@media (max-width: 1220px) {
-  .intel-sidebar { position: static; }
-  .intel-list { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 }
 .intel-side-head {
   padding-bottom: 0.85rem;
@@ -698,6 +688,7 @@ footer small { font-size: .85rem; }
 }
 .intel-list {
   display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 0.65rem;
   margin-top: 1rem;
 }
@@ -1983,45 +1974,46 @@ footer small { font-size: .85rem; }
   <div class="stage-slot"></div>
   <p class="eyebrow">BlueSpark™ Intelligence</p>
   <h1><span class="l">All the news that</span><span class="l">can be <em>checked.</em></span></h1>
-  <p class="subline">Our broadsheet newspaper editions on trustworthy AI, safety fences, and local machines. Browse by volume in the sidebar.</p>
+  <p class="subline">Our broadsheet newspaper editions on trustworthy AI, safety fences, and local machines. Browse by volume below.</p>
 </header>
 
 <section class="band" style="padding-top:1rem;" aria-labelledby="intel-editions-h">
   <div class="wrap intel-wrap">
     <div class="intel-shell">
+      <div class="intel-stage">
+        <div class="intel-toolbar">
+          <span class="intel-toolbar-meta" id="intel-current-edition">Volume 3 &middot; Number 1 &middot; Thursday, 10 December 2026</span>
+          <a class="intel-open-link" id="intel-open-full" href="/intelligence/vol-3" target="_blank" rel="noopener">Open full edition ↗</a>
+        </div>
+        <iframe id="intel-frame" class="intel-frame" title="BlueSpark™ Intelligence edition"></iframe>
+      </div>
+
       <aside class="intel-sidebar" aria-label="Newspaper volumes">
         <div class="intel-side-head">
           <h2 id="intel-editions-h">Editions</h2>
           <p>Select a volume to read</p>
         </div>
         <div class="intel-list" id="intel-list">
-          <button type="button" class="intel-item" data-vol="vol-1" data-src="/intelligence/vol-1" data-edition="Volume 1 · Number 1 · Tuesday, 8 December 2026" data-title="BlueSpark™ Intelligence · Volume 1" aria-current="true">
-            <span class="intel-vol">Volume 1 · No. 1 · 8 Dec 2026</span>
-            <span class="intel-head">Your AI Said It Was Done. Was It?</span>
-            <span class="intel-sub">Lead story by Ben Yeo · Plus checked reports on rogue agents, sandboxes, and local AI laptops</span>
+          <button type="button" class="intel-item" data-vol="vol-3" data-src="/intelligence/vol-3" data-edition="Volume 3 &middot; Number 1 &middot; Thursday, 10 December 2026" data-title="BlueSpark&trade; Intelligence &middot; Volume 3" aria-current="true">
+            <span class="intel-vol">Volume 3 &middot; No. 1 &middot; 10 Dec 2026</span>
+            <span class="intel-head">Blue Spark Is Not a Model. It Is an Organism.</span>
+            <span class="intel-sub">Lead story by Ben Yeo &middot; The anatomy of a machine that keeps itself alive: seven signs, four tests, and an autopsy on a living patient</span>
           </button>
           <button type="button" class="intel-item" data-vol="vol-2" data-src="/intelligence/vol-2" data-edition="Volume 2 · Number 1 · Wednesday, 9 December 2026" data-title="BlueSpark™ Intelligence · Volume 2" aria-current="false">
             <span class="intel-vol">Volume 2 · No. 1 · 9 Dec 2026</span>
             <span class="intel-head">Why I Built Blue Spark</span>
             <span class="intel-sub">Lead story by Ben Yeo · The founder's own account: a scam camp, a burnout, and the architecture that came out of it</span>
           </button>
-          <button type="button" class="intel-item" data-vol="vol-3" data-src="/intelligence/vol-3" data-edition="Volume 3 &middot; Number 1 &middot; Thursday, 10 December 2026" data-title="BlueSpark&trade; Intelligence &middot; Volume 3" aria-current="false">
-            <span class="intel-vol">Volume 3 &middot; No. 1 &middot; 10 Dec 2026</span>
-            <span class="intel-head">Blue Spark Is Not a Model. It Is an Organism.</span>
-            <span class="intel-sub">Lead story by Ben Yeo &middot; The anatomy of a machine that keeps itself alive: seven signs, four tests, and an autopsy on a living patient</span>
+          <button type="button" class="intel-item" data-vol="vol-1" data-src="/intelligence/vol-1" data-edition="Volume 1 · Number 1 · Tuesday, 8 December 2026" data-title="BlueSpark™ Intelligence · Volume 1" aria-current="false">
+            <span class="intel-vol">Volume 1 · No. 1 · 8 Dec 2026</span>
+            <span class="intel-head">Your AI Said It Was Done. Was It?</span>
+            <span class="intel-sub">Lead story by Ben Yeo · Plus checked reports on rogue agents, sandboxes, and local AI laptops</span>
           </button>
-          <!-- Attach next volume underneath: copy the button above with data-vol="vol-4" and data-src="/intelligence/vol-4" -->
+          <!-- Newest edition first: add vol-4 ABOVE vol-3 and mark it aria-current="true". -->
+        
         </div>
-        <p class="intel-side-note">New volumes appear underneath as each edition is published.</p>
+        <p class="intel-side-note">New volumes appear at the top, newest first.</p>
       </aside>
-
-      <div class="intel-stage">
-        <div class="intel-toolbar">
-          <span class="intel-toolbar-meta" id="intel-current-edition">Volume 1 · Number 1 · Tuesday, 8 December 2026</span>
-          <a class="intel-open-link" id="intel-open-full" href="/intelligence/vol-1" target="_blank" rel="noopener">Open full edition ↗</a>
-        </div>
-        <iframe id="intel-frame" class="intel-frame" title="BlueSpark™ Intelligence edition"></iframe>
-      </div>
     </div>
   </div>
 </section>

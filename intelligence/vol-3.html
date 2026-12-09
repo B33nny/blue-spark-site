@@ -73,14 +73,15 @@ body{
 .index strong{color:var(--ink);letter-spacing:.1em;text-transform:uppercase;font-size:12px}
 
 /* ---------- Layout ---------- */
-.front{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);margin-top:18px}
-.lead{padding-right:30px;border-right:1px solid var(--ink);min-width:0}
-.sidebar{padding-left:28px;min-width:0}
-@media (max-width:920px){
-  .front{grid-template-columns:1fr}
-  .lead{padding-right:0;border-right:0}
-  .sidebar{padding-left:0;border-top:3px double var(--ink);margin-top:24px;padding-top:18px}
+.front{display:block;margin-top:18px}
+.lead{min-width:0}
+.sidebar{
+  margin-top:40px;padding-top:22px;
+  border-top:3px double var(--ink);
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;
 }
+.sidebar .sidebar-head,.sidebar .box-wide{grid-column:1 / -1}
+@media (max-width:780px){.sidebar{grid-template-columns:1fr}}
 
 /* ---------- Lead story ---------- */
 .kicker{
@@ -124,8 +125,8 @@ body{
 
 /* Article body in two columns */
 .article{
-  column-count:2;
-  column-gap:26px;
+  column-count:3;
+  column-gap:30px;
   column-rule:1px solid var(--ink);
   text-align:justify;
   hyphens:auto;
@@ -161,6 +162,7 @@ body{
   margin:12px 0 16px;
 }
 .endmark{text-align:center;letter-spacing:.5em;color:var(--red);margin-top:10px}
+@media (max-width:1150px){.article{column-count:2}}
 @media (max-width:700px){.article{column-count:1}}
 
 /* ---------- Sidebar ---------- */
@@ -572,8 +574,8 @@ table.signs tbody tr:last-child td{border-bottom:0}
     <!-- ============ SIDEBAR ============ -->
     <aside class="sidebar">
       <div class="sidebar-head">
-        In This Edition
-        <span>One argument, seven signs</span>
+        Previous Editions
+        <span>Two earlier editions, and how this one was checked</span>
       </div>
 
       <article class="story">
@@ -592,25 +594,7 @@ table.signs tbody tr:last-child td{border-bottom:0}
         <p class="src">Read: <a href="/intelligence/vol-1">Volume 1, Number 1</a></p>
       </article>
 
-      <div class="box">
-        <h4>What&rsquo;s In It</h4>
-        <p>The parts, in order:</p>
-        <ol style="font-size:14.5px;line-height:1.5;margin:0 0 .6em;padding-left:1.3em;text-align:left">
-          <li>The whole difference, in one sentence</li>
-          <li>One: it eats</li>
-          <li>Two: it remembers</li>
-          <li>Three: it flinches</li>
-          <li>Four: it catches things</li>
-          <li>Five: it holds itself steady</li>
-          <li>Six: it grows</li>
-          <li>Seven: it can die</li>
-          <li>The seven signs, in one place</li>
-          <li>Four tests, four minutes</li>
-          <li>What I am not claiming</li>
-        </ol>
-      </div>
-
-      <div class="box">
+      <div class="box box-wide">
         <h4>How This Issue Was Checked</h4>
         <p>The four figures in this edition are <strong>diagrams of a principle, not measurements</strong>. They are drawn to show a shape, not to report data, and no scale is claimed for them. Figure 3 in particular is an illustration of a gap, not a plotted experiment.</p>
         <p>The seven signs are the author&rsquo;s own framework, stated as such in the piece, and are not presented as a checklist recognised by any biological society.</p>
