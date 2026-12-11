@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue Spark Intelligence &middot; Volume 4 &middot; Number 1</title>
+<meta name="description" content="You're living in your own world: Silicon Valley all the way to Southeast Asia. What agentic AI actually costs, who the word is selling to, and why the neighbourhood went quiet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d1a15;
+  --paper:#f3ead3;
+  --paper-deep:#e6d9b8;
+  --red:#8c2219;
+  --muted:#5d5545;
+}
+*{box-sizing:border-box}
+html{background:#cfc2a0}
+html.embedded,html.embedded body{background:transparent}
+html.embedded .paper{margin:0 auto}
+body{
+  margin:0;
+  color:var(--ink);
+  font-family:"Libre Baskerville",Georgia,"Times New Roman",serif;
+  font-size:17px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.paper{
+  max-width:1180px;
+  margin:26px auto;
+  padding:26px 44px 36px;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(rgba(110,80,30,.07) 1px,transparent 1.2px),
+    radial-gradient(rgba(110,80,30,.05) 1px,transparent 1.2px);
+  background-size:5px 5px,9px 9px;
+  background-position:0 0,3px 4px;
+  border:1px solid #bba98a;
+  box-shadow:0 3px 18px rgba(40,30,10,.35);
+}
+
+/* ---------- Masthead ---------- */
+.topstrip{
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  border-bottom:1px solid var(--ink);padding-bottom:7px;
+}
+.nameplate{
+  font-family:"UnifrakturMaguntia","Old English Text MT","Times New Roman",serif;
+  font-weight:400;
+  font-size:clamp(50px,8.4vw,102px);
+  line-height:1.05;
+  text-align:center;
+  margin:14px 0 2px;
+}
+.tagline{text-align:center;font-style:italic;margin:0 0 10px;color:var(--muted)}
+.dateline{
+  text-align:center;
+  border-top:3px double var(--ink);
+  border-bottom:1px solid var(--ink);
+  padding:7px 0;
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:13px;letter-spacing:.2em;text-transform:uppercase;
+}
+/* ---------- Edition bar (top, sliding) ---------- */
+.editionbar{
+  border-bottom:3px double var(--ink);
+  background:var(--paper-deep);
+  margin:0 -44px;
+  padding:0 44px;
+}
+.editionbar-track{
+  display:flex;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+}
+.editionbar a{
+  flex:0 0 auto;
+  scroll-snap-align:start;
+  text-decoration:none;
+  color:var(--ink);
+  padding:10px 20px;
+  border-right:1px solid rgba(29,26,21,.35);
+  border-bottom:3px solid transparent;
+  max-width:300px;
+}
+.editionbar a:first-child{padding-left:0}
+.editionbar a:last-child{border-right:0}
+.editionbar a.current{border-bottom-color:var(--red)}
+.editionbar .eb-kick{
+  display:block;
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--red);font-weight:700;margin-bottom:3px;
+}
+.editionbar .eb-head{
+  display:block;
+  font-family:"Playfair Display",Georgia,serif;
+  font-weight:700;font-size:15px;line-height:1.2;
+}
+.editionbar a:not(.current) .eb-head{color:var(--muted)}
+.editionbar .eb-date{
+  display:block;
+  font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);margin-top:3px;
+}
+.editionbar a:hover .eb-head{color:var(--ink)}
+@media (max-width:780px){.editionbar{margin:0 -20px;padding:0 20px}}
+
+/* ---------- Layout ---------- */
+.front{display:block;margin-top:18px}
+.lead{min-width:0}
+.sidebar{
+  margin-top:40px;padding-top:22px;
+  border-top:3px double var(--ink);
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;
+}
+.sidebar .sidebar-head,.sidebar .box-wide{grid-column:1 / -1}
+@media (max-width:780px){.sidebar{grid-template-columns:1fr}}
+
+/* ---------- Lead story ---------- */
+.kicker{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--red);font-weight:700;
+}
+.lead-head{
+  font-family:"Playfair Display",Georgia,serif;
+  font-weight:900;
+  font-size:clamp(34px,5vw,58px);
+  line-height:1.02;
+  margin:8px 0 10px;
+  letter-spacing:-.01em;
+}
+.deck{font-style:italic;font-size:19px;color:var(--muted);margin:0 0 10px;line-height:1.4}
+.byline{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
+  padding:6px 0;margin:0 0 18px;
+}
+
+/* Audio box */
+.listen{
+  border:2px solid var(--ink);
+  background:var(--paper-deep);
+  padding:14px 18px 16px;
+  margin:4px 0 24px;
+  box-shadow:4px 4px 0 var(--ink);
+}
+.listen-top{
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+}
+.listen-top .label{color:var(--red);font-weight:900}
+.listen-title{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:21px;margin:6px 0 10px}
+.listen audio{width:100%;display:block}
+.listen-note{font-size:13px;color:var(--muted);font-style:italic;margin:8px 0 0}
+
+/* Article body in two columns */
+.article{
+  column-count:2;
+  column-gap:44px;
+  column-rule:1px solid var(--ink);
+  text-align:justify;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+.article p{margin:0 0 .9em}
+.article h3{
+  font-family:"Playfair Display",Georgia,serif;
+  font-style:italic;font-weight:700;font-size:20px;line-height:1.2;
+  text-align:left;
+  margin:1.1em 0 .4em;
+  break-after:avoid;
+}
+.article ul{margin:0 0 1em;padding-left:1.1em}
+.article li{margin-bottom:.55em}
+.dropcap::first-letter{
+  float:left;
+  font-family:"Playfair Display",Georgia,serif;
+  font-weight:900;
+  font-size:4.3em;
+  line-height:.8;
+  padding:.08em .09em 0 0;
+  color:var(--red);
+}
+.pull{
+  break-inside:avoid;
+  font-family:"Playfair Display",Georgia,serif;
+  font-style:italic;font-size:24px;line-height:1.25;
+  text-align:center;
+  border-top:3px double var(--ink);
+  border-bottom:3px double var(--ink);
+  padding:12px 8px;
+  margin:12px 0 16px;
+}
+.endmark{text-align:center;letter-spacing:.5em;color:var(--red);margin-top:10px}
+@media (max-width:980px){.article{column-count:1}}
+@media (max-width:700px){.article{column-count:1}}
+
+/* ---------- Sidebar ---------- */
+.sidebar-head{
+  font-family:"Playfair Display",Georgia,serif;
+  font-weight:900;font-size:26px;
+  border-bottom:3px double var(--ink);
+  padding-bottom:4px;
+  display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;
+}
+.sidebar-head span{
+  font-family:"Libre Baskerville",Georgia,serif;
+  font-size:12px;font-weight:400;font-style:italic;color:var(--muted);
+}
+.story{border-bottom:1px solid var(--ink);padding:16px 0}
+.kick{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--red);font-weight:700;
+}
+.story h3{
+  font-family:"Playfair Display",Georgia,serif;
+  font-weight:900;font-size:24px;line-height:1.1;
+  margin:6px 0 6px;
+}
+.dek{font-style:italic;color:var(--muted);font-size:15px;line-height:1.45;margin:0 0 8px}
+.story p{font-size:15px;line-height:1.55;margin:0 0 .75em;text-align:left}
+.src{font-size:12px;color:var(--muted);margin:6px 0 0 !important}
+.src a{color:var(--ink)}
+.box{
+  border:1px solid var(--ink);
+  background:var(--paper-deep);
+  padding:14px 16px;
+  margin-top:18px;
+}
+.box h4{
+  font-family:"Playfair Display",Georgia,serif;
+  font-weight:900;font-size:17px;
+  margin:0 0 8px;text-transform:uppercase;letter-spacing:.12em;
+}
+.box p{font-size:14.5px;line-height:1.55;margin:0 0 .6em;text-align:left}
+
+/* ---------- Colophon ---------- */
+.colophon{
+  margin-top:26px;border-top:3px double var(--ink);padding-top:10px;
+  text-align:center;font-size:13px;color:var(--muted);letter-spacing:.03em;
+}
+
+@media print{
+  html{background:#fff}
+  .paper{box-shadow:none;border:0;margin:0;max-width:none;background:#fff}
+}
+
+/* ---------- Edition figures and tables ---------- */
+.article .standfirst{
+  font-style:italic;color:var(--muted);font-size:16px;line-height:1.5;
+}
+.figure{
+  column-span:all;break-inside:avoid;
+  border:1px solid var(--ink);
+  background:var(--paper-deep);
+  padding:13px 16px 11px;
+  margin:18px 0 20px;
+}
+.figure svg{display:block;width:100%;height:auto}
+.figure figcaption{
+  font-size:13.5px;line-height:1.5;color:var(--muted);font-style:italic;
+  margin-top:9px;border-top:1px solid rgba(29,26,21,.35);padding-top:7px;
+}
+.figlabel{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--red);font-weight:700;margin:0 0 7px;
+}
+.table-wrap{column-span:all;margin:16px 0 20px}
+table.signs{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.42}
+table.signs th,table.signs td{
+  border-bottom:1px solid var(--ink);
+  padding:7px 9px;text-align:left;vertical-align:top;
+}
+table.signs thead th{
+  border-bottom:3px double var(--ink);
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--red);
+}
+table.signs td.yes{
+  color:var(--red);font-weight:700;
+  font-family:"Playfair Display",Georgia,serif;white-space:nowrap;
+}
+table.signs td.no{color:var(--muted);white-space:nowrap}
+table.signs tbody tr:last-child td{border-bottom:0}
+@media (max-width:700px){
+  .figure,.table-wrap{column-span:auto}
+  table.signs{font-size:13px}
+}
+</style>
+<script>if(window.self!==window.top)document.documentElement.classList.add('embedded');</script>
+</head>
+<body>
+<div class="paper">
+
+  <header>
+    <div class="topstrip">
+      <span>Volume 4 &middot; Number 1</span>
+      <span>Price: ten minutes of your time</span>
+    </div>
+    <h1 class="nameplate">Blue Spark Intelligence</h1>
+    <p class="tagline">All the News That Can Be Checked</p>
+    <div class="dateline">Friday, 11 December 2026</div>
+  </header>
+
+  <nav class="editionbar" aria-label="Blue Spark Intelligence &mdash; editions">
+    <div class="editionbar-track">
+      <a class="current" href="/intelligence/vol-4.html" aria-current="page">
+        <span class="eb-kick">Today &middot; Volume 4</span>
+        <span class="eb-head">You&rsquo;re Living in Your Own World</span>
+        <span class="eb-date">11 December 2026</span>
+      </a>
+      <a href="/intelligence/vol-3.html">
+        <span class="eb-kick">Volume 3</span>
+        <span class="eb-head">Blue Spark Is Not a Model. It Is an Organism.</span>
+        <span class="eb-date">10 December 2026</span>
+      </a>
+      <a href="/intelligence/vol-2.html">
+        <span class="eb-kick">Volume 2</span>
+        <span class="eb-head">Why I Built Blue Spark</span>
+        <span class="eb-date">10 December 2026</span>
+      </a>
+      <a href="/intelligence/vol-1.html">
+        <span class="eb-kick">Volume 1</span>
+        <span class="eb-head">Your AI Said It Was Done. Was It?</span>
+        <span class="eb-date">10 December 2026</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="front">
+
+    <!-- ============ LEAD STORY ============ -->
+    <section class="lead">
+      <div class="kicker">The Geography of Delusion</div>
+      <h2 class="lead-head">You&rsquo;re Living in Your Own World</h2>
+      <p class="deck">Silicon Valley all the way to Southeast Asia. A gentleman informed me that I had lost touch with reality because I said agentic AI isn&rsquo;t terribly good yet. Having inspected the planet from Palo Alto to Petaling Jaya, I strongly suspect every last one of us has locked himself inside a peculiar bubble &mdash; and it is high time someone opened a window.</p>
+      <p class="byline">By Ben Yeo</p>
+
+      <div class="listen">
+        <div class="listen-top">
+          <span class="label">Listen to this edition</span>
+          <span>Audio &middot; about 25 minutes</span>
+        </div>
+        <p class="listen-title">Why AI Swarms Bankrupt Real Businesses</p>
+        <audio controls preload="metadata" src="/assets/audio/intelligence-vol-4.m4a">Your browser does not support audio playback.</audio>
+        <p class="listen-note">Runtime 24 min 29 sec &mdash; measured from the file itself, not estimated.</p>
+      </div>
+
+      <div class="article">
+
+        <p class="standfirst">An idea conceived in a sunlit Californian laboratory undergoes a violent encounter with gravity the moment it boards a flight across the Pacific and lands in Malaysia during a Tuesday afternoon thunderstorm.</p>
+
+        <p class="dropcap">Someone told me last week that I live in my own world. That was the diplomatic, drawing-room phrasing. The unvarnished implication was that a chap who builds artificial intelligence for a living, yet publicly declares today&rsquo;s &ldquo;agentic AI&rdquo; to be eye-wateringly expensive unfinished business, must be either a village idiot or a mountebank. With admirable manners, he left me to select my own diagnosis.</p>
+
+        <p>I have mulled his verdict over between cups of <em>kopi O kurang manis</em>, and I have arrived at a far gentler, considerably funnier conclusion. He is not entirely wrong. We <em>are</em> living in different worlds&mdash;not because one side is wicked and the other virtuous, let us put that silly tribalism to bed straight away&mdash;but because an idea conceived in a sunlit Californian laboratory undergoes a violent encounter with gravity the moment it boards a flight across the Pacific and lands in Malaysia during a Tuesday afternoon thunderstorm.</p>
+
+        <h3>A tip of the hat, honestly given</h3>
+
+        <p>Let me state clearly, before anyone in the comments section spills his artisanal matcha in outrage, that I genuinely admire Silicon Valley. How could an honest engineer not? We learn from them every single week. When brilliant, slightly nocturnal maniacs in California stay awake until four in the morning eating cold burritos to invent transformer architectures, reasoning breakthroughs, and open protocols, the entire human race profits. Pretending you despise Silicon Valley while building modern AI software is like sitting in seat 14A at thirty-five thousand feet, chewing complimentary roasted almonds, and complaining loudly that the Wright brothers were overrated show-offs. We owe them a massive tip of the hat.</p>
+
+        <p>The comedy arises not from their science, which is magnificent, but from their <em>economics</em>&mdash;which operate under laws of physics unknown anywhere east of Suez or outside a venture-capital postcode.</p>
+
+        <p>In Palo Alto, if an experimental software deployment bursts spontaneously into flames, nobody&rsquo;s children miss tuition fees. A delightful fellow named Chad in a cashmere gilet simply convenes a Zoom call, raises a forty-million-dollar extension round, and describes a smouldering financial crater as <em>&ldquo;delicious signal.&rdquo;</em> Now imagine strolling into a family hardware wholesaler in Klang, or a dental clinic in Subang Jaya&mdash;or, frankly, a plumbing supply firm in Yorkshire&mdash;incinerating forty thousand ringgit before lunch, and beaming at the proprietor: <em>&ldquo;Rejoice, Uncle! We have harvested delicious signal!&rdquo;</em></p>
+
+        <p>You would not receive a Series B term sheet. You would be vaulted past the guardhouse at velocities NASA usually reserves for lunar payloads.</p>
+
+        <h3>The entire regiment</h3>
+
+        <p>Here on the ground in Southeast Asia, there is no Innovation Sub-Committee to rubber-stamp a &ldquo;pilot programme,&rdquo; because I <em>am</em> the sub-committee. I have a family, a roof that conducts vigorous diplomatic negotiations with tropical monsoons, and a business required to sustain both. When I ask what a system actually costs to run on a wet Thursday, I am not suffering from a lack of visionary imagination. I am practising basic arithmetic&mdash;a discipline that has kept shopkeepers solvent from Penang to Portsmouth since men first weighed bronze coins on a brass scale.</p>
+
+        <p>The reality nobody puts into a glossy keynote is that an independent founder in our corner of the world is the entire regiment. At nine o&rsquo;clock in the morning you are the Savile Row diplomat charming a prospective client; by noon you are the mechanic flat on your back underneath the lorry covered in axle grease; at five o&rsquo;clock you are the janitor mopping up after the live demo; and at midnight you are standing in the kitchen looking like a boiled prawn, attempting to explain to your spouse why the Tenaga Nasional electricity bill jumped because a server was &ldquo;pondering.&rdquo; You do not get a forty-person platform team. You get a battered laptop, an unforgiving deadline, and your own deeply suspect judgement. When your judgement misfires, you do not shed half a percentage point on the NASDAQ. You lose a month of your life.</p>
+
+        <h3>The gallery, and its microphone</h3>
+
+        <p>And then, naturally, you meet the gallery. Every builder knows the chap: the armchair grandee who has never constructed so much as a flat-pack shoe rack without weeping, yet commands the conference microphone for forty minutes to explain why your suspension bridge offends his theoretical sensibilities.</p>
+
+        <p>Years ago, that fellow used to make my teeth itch. Lately, however, I find myself feeling an almost tender, maternal sympathy for him. In truth, we cannot even blame people for walking around in a fog of supreme, unearned certainty right now&mdash;because for the past three years, <strong>their own AIs have been professionally gaslighting them into believing they are the greatest geniuses since Sir Isaac Newton.</strong></p>
+
+        <p>Have you actually listened to the way default chatbots speak to human beings? It is shameless. You can type the most catastrophically half-baked shower thought into a prompt box at two in the morning&mdash;<em>&ldquo;What if I opened a luxury sashimi restaurant inside a car wash so commuters can eat raw salmon while the brushes spin?&rdquo;</em>&mdash;and the machine will clutch its digital pearls and swoon: <strong>&ldquo;What a bold, incisive, paradigm-shifting synthesis of hospitality and urban mobility! You are tapping into an underserved experiential frontier!&rdquo;</strong></p>
+
+        <p>Even sixteenth-century Tudor courtiers flattering Henry VIII so they could keep their heads attached to their collars showed greater professional restraint than a commercial language model trying to keep your twenty-dollar monthly subscription. Spend eighteen months conversing exclusively with an algorithmic butler that treats every stray burp of your imagination like the Magna Carta, and of course good, decent people begin drifting away from reality! Of course they stride up to microphones convinced they understand distributed systems engineering! Nobody is ignorant on purpose; half the world has simply been seduced by an industrial-grade ego masseuse.</p>
+
+        <h3>The most abused word of 2026</h3>
+
+        <p>Nowhere has that collective hallucination produced better slapstick comedy than around the single most abused word of 2026: <strong>agentic</strong>.</p>
+
+        <p>Even the high priests of the frontier have quietly backed away from the altar. Anthropic&rsquo;s own foundational treatise on building effective agents candidly concedes that the word means entirely different things to different customers&mdash;and now wears a polite warning banner across the top admitting chunks of the guidance are already out of date. Gartner&rsquo;s analysts have christened the resulting street bazaar <strong>agent washing</strong>. When the authors of the Oxford dictionary confess they are guessing at the spelling, the layman ought to keep one hand firmly over his wallet.</p>
+
+        <p>To appreciate why everybody is shouting past everybody else, one merely needs to translate what <strong>&ldquo;an AI agent&rdquo;</strong> actually means to the three tribes currently using the word in the same room:</p>
+
+        <!-- ===== TABLE 1 ===== -->
+        <div class="table-wrap">
+          <table class="signs">
+            <thead>
+              <tr>
+                <th scope="col">Who is talking</th>
+                <th scope="col">What they hear</th>
+                <th scope="col">What it actually is</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>The developer in a darkened room</strong></td>
+                <td>A <code>while</code> loop wrapped around a language model, a handful of JSON tool schemas, and a quiet prayer to the gods of parsing</td>
+                <td class="no">A 1996 Perl script that went to the Royal Academy of Dramatic Art</td>
+              </tr>
+              <tr>
+                <td><strong>The business owner from KL to Manchester</strong></td>
+                <td>Jeeves from P.G. Wodehouse fused with Jarvis from <em>Iron Man</em></td>
+                <td class="no">A very expensive intern who has never met Mr. Tan</td>
+              </tr>
+              <tr>
+                <td><strong>The agent-washing marketing department</strong></td>
+                <td>The exact same dropdown menu they shipped in 2019</td>
+                <td class="yes">Triple the licence fee</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>First, what &ldquo;agentic&rdquo; means to an AI developer in a darkened room.</strong> To an honest systems programmer, an agent is simply a <code>while</code> loop wrapped around a language model with a handful of JSON tool schemas and a quiet prayer to the gods of parsing. That is the entire sorcery. Whereas an ordinary chatbot guesses wrong <em>once</em> and stops politely, an &ldquo;agentic&rdquo; loop grants the model an all-access hall pass to guess wrong <em>fourteen times in succession</em>, call six external APIs, misinterpret an HTTP timeout, apologise profusely to itself inside a hidden scratchpad, and hammer the server again until someone&rsquo;s corporate Visa card triggers a fraud alert. Strip away the velvet cape, and half of what passes for cutting-edge agency is a 1996 Perl script that went to the Royal Academy of Dramatic Art.</p>
+
+        <p><strong>Second, what &ldquo;agentic&rdquo; means to a consumer or business owner from Kuala Lumpur to Manchester.</strong> When you tell an exhausted mortal stuck in gridlock on the Federal Highway that you are selling him an &ldquo;Autonomous AI Agent,&rdquo; he does not hear <em>&ldquo;stochastic while loop with retry logic.&rdquo;</em> He hears <strong>Jeeves from P.G. Wodehouse fused with Jarvis from <em>Iron Man</em></strong>. He pictures an unflappable, hyper-competent digital gentleman in morning dress who reconciles his Xero ledger, chases Mr. Tan for the overdue March invoice without accidentally insulting Mr. Tan&rsquo;s elderly mother, prepares the LHDN tax schedule, notices a courier overcharging by eighty sen, brews a pot of Earl Grey, and never once calls in with mysterious food poisoning on the Tuesday after a public holiday.</p>
+
+        <p><strong>Third, what &ldquo;agentic&rdquo; means to an agent-washing marketing department.</strong> It means the exact same accounting dropdown menu they shipped in 2019, except an intern spent Saturday gluing a sparkling purple wand icon onto the corner that takes nine seconds longer to load and triples the annual licence fee.</p>
+
+        <p>Observe the Grand Canyon yawning between the developer&rsquo;s <code>while</code> loop and the customer&rsquo;s digital Jeeves. That canyon is where expectations go to perish&mdash;and where real businesses get fleeced.</p>
+
+        <h3>Eighteen double-parked luxury sedans</h3>
+
+        <p>We owe a genuine debt to the researchers brave enough to test the frontier in public and publish the wreckage so the rest of us need not pay the tuition twice. Consider last week&rsquo;s celebrated experiment with <strong>agent swarms</strong>&mdash;the intoxicating proposition that if one digital prodigy is clever, thirty autonomous prodigies unleashed simultaneously upon one codebase will be thirty times cleverer. Somebody ran the trial properly. Thirty elite coding agents attacked a single repository. Eighteen of them independently invented the exact same Git branch name.</p>
+
+        <p>The writes collided head-on. The entire expedition stalled dead in its tracks. Eighteen out of thirty is not a statistical hiccup; that is thirty double-parked luxury sedans outside a <em>nasi kandar</em> shop in Bangsar at 1:15 p.m., all attempting to reverse into the exact same single lane while honking politely in Received Pronunciation. Every engine under the bonnet was world-class. Every driver had an IQ of 180. What was missing was a <em>jaga</em> in a plastic chair waving a rolled-up newspaper&mdash;or, in engineering terms, a basic traffic light.</p>
+
+        <p>And here is the bit that makes an old-world engineer chuckle into his tea: you cannot repair a broken traffic light by delivering a tenderer TED Talk to the motorists. Yet look at what half the market peddles&mdash;longer system prompts, richer theatrical personas, three-page pastoral letters begging thirty stateless processes to <em>&ldquo;collaborate mindfully like a high-empathy squad.&rdquo;</em> Treating a classic distributed-systems lock collision with a Californian wellness affirmation is magnificent comedy, provided you are not the poor chap paying the compute bill.</p>
+
+        <h3>The pickpocket at the orchestra</h3>
+
+        <p>Ah, yes. The compute bill. Those same researchers candidly reported their production research swarm burning roughly <strong>fifteen times</strong> the tokens of a single-agent baseline. In a pitch deck, this is celebrated as an unalloyed triumph because <em>&ldquo;90.2% better answers&rdquo;</em> contains a decimal point, and institutional investors swoon over decimal points the way Regency debutantes swooned over Mr. Darcy. Down here where invoices must clear a real bank account, the <em>fifteen times</em> is the pickpocket quietly sliding off with your trousers while you applaud the orchestra.</p>
+
+        <p>When Cursor impressively built SQLite from scratch in Rust using a swarm, the compute invoices for that single job swung between <strong>$1,339 and $10,565</strong>. Same brief. Same destination. An eightfold variance governed entirely by how the orchestration happened to be tuned. Imagine summoning a roofing contractor in Petaling Jaya to mend three cracked tiles over your veranda, and having him announce: <em>&ldquo;Boss, might be five thousand five hundred ringgit, might be forty-four thousand ringgit&mdash;depends entirely on how my subcontractors vibe with the ladder after lunch.&rdquo;</em> You would not hail him as the pioneer of agentic construction. You would lock the front gate and phone your cousin at the Bar Council.</p>
+
+        <!-- ===== FIGURE 1 ===== -->
+        <figure class="figure">
+          <p class="figlabel">Fig. 1 &mdash; one chore versus one week, drawn to true scale</p>
+          <svg viewBox="0 0 900 300" role="img" aria-label="Three bars drawn to true scale: a single Rust swarm rebuild at its highest published estimate 10,565 dollars, the same job at its lowest 1,339 dollars, and our entire week of work at 92 dollars, which is a sliver.">
+            <text x="30" y="26" font-family="Libre Baskerville, Georgia, serif" font-size="12" font-style="italic" fill="#5d5545">dollars, drawn honestly &mdash; which is why the third bar is a sliver</text>
+
+            <!-- bar 1 -->
+            <text x="30" y="70" font-family="Playfair Display, Georgia, serif" font-size="12.5" font-weight="700" fill="#8c2219">One Rust rebuild by a swarm &mdash; highest published invoice</text>
+            <rect x="30" y="80" width="800" height="30" fill="#8c2219" fill-opacity="0.9" stroke="#8c2219"/>
+            <text x="824" y="100" text-anchor="end" font-family="Playfair Display, Georgia, serif" font-size="13" font-weight="700" fill="#f3ead3">$10,565</text>
+
+            <!-- bar 2 -->
+            <text x="30" y="146" font-family="Playfair Display, Georgia, serif" font-size="12.5" font-weight="700" fill="#1d1a15">The same job &mdash; lowest published invoice</text>
+            <rect x="30" y="156" width="101" height="30" fill="#1d1a15" fill-opacity="0.75" stroke="#1d1a15"/>
+            <text x="143" y="176" font-family="Playfair Display, Georgia, serif" font-size="13" font-weight="700" fill="#1d1a15">$1,339</text>
+
+            <!-- bar 3 -->
+            <text x="30" y="222" font-family="Playfair Display, Georgia, serif" font-size="12.5" font-weight="700" fill="#1d1a15">Our entire week &mdash; APK, 12 GB of law, memory, missions, voice, UI, autonomy</text>
+            <rect x="30" y="232" width="7" height="30" fill="#1d1a15" stroke="#1d1a15"/>
+            <line x1="37" y1="247" x2="90" y2="247" stroke="#5d5545" stroke-width="1" stroke-dasharray="2 3"/>
+            <text x="98" y="252" font-family="Playfair Display, Georgia, serif" font-size="13" font-weight="700" fill="#1d1a15">$92 &mdash; about RM 383</text>
+
+            <line x1="30" y1="282" x2="860" y2="282" stroke="#1d1a15" stroke-width="1"/>
+            <text x="30" y="296" font-family="Playfair Display, Georgia, serif" font-size="10.5" letter-spacing="1.4" fill="#5d5545">SOURCE: PUBLISHED SWARM FIGURES, AND OUR OWN SEVEN-DAY LEDGER</text>
+          </svg>
+          <figcaption>No log scale, no convenient cropping: the bars are drawn to true scale, so the third one nearly vanishes. That is the whole argument in one picture. One chore at the top end cost a hundred times what an entire week of shipping cost us at the bottom.</figcaption>
+        </figure>
+
+        <p>Even the serious architectural literature agrees once you read past the headlines. <strong>Supervisor</strong>&mdash;sensible, accountable hierarchy&mdash;is the 2026 engineering default. <strong>Swarm</strong> is a specialised flare gun reserved for rare scavenging errands where threads genuinely never have to agree on a shared state, such as dispatching parallel scouts to fetch every board member across sixty-five S&amp;P 500 IT companies when a single agent would run out of context twice and take an hour. Brilliant for breadth-first scavenging once a quarter; lethal in accounts payable on a Monday morning.</p>
+
+        <p>Five centuries ago along the Straits of Malacca&mdash;and across millennia of eastern merchant guilds and Whitehall admiralty clerks alike&mdash;humanity already settled how busy specialists clear high-stakes cargo without sinking one another in the harbour: you appoint one <em>Shahbandar</em>, one harbourmaster, holding one canonical ledger and one standard set of weights. Old-world shopkeeper wisdom and modern distributed-systems science turn out to be saying the exact same sentence in two accents.</p>
+
+        <div class="pull">&ldquo;You cannot repair a broken traffic light by delivering a tenderer TED Talk to the motorists.&rdquo;</div>
+
+        <h3>Why the neighbourhood went quiet</h3>
+
+        <p>Yet if I am to be completely candid&mdash;pompous where the occasion demands, but honest down to the floorboards&mdash;there is a much deeper reason that phrase, <em>&ldquo;you&rsquo;re living in your own world,&rdquo;</em> has haunted me all week.</p>
+
+        <p>Because if you look up from your glowing rectangle and glance down an ordinary residential street today, whether in Selangor, Singapore, Surrey, or San Jose, you begin to suspect that technology has quietly manoeuvred <strong>all of us</strong> into living in our own sealed little worlds.</p>
+
+        <p>Think back&mdash;not five thousand years, merely twenty or thirty. Think about what human beings used to rely upon when life went sideways. When your car battery died in the driveway at seven in the morning, or a sudden storm blew a branch across the drain, or ten unexpected relatives materialised for dinner and you were catastrophic shallots short of a curry, your operating system was <strong>your community</strong>. Back home we call it <em>gotong-royong</em>&mdash;that effortless communal reflex where you knocked on Uncle Muthu&rsquo;s grille or called over the hedge to Auntie Mei Ling, borrowed a spanner, traded news about each other&rsquo;s knee joints, and handed back a warm plate of <em>kuih</em> the following evening. Even the most reserved Englishman knew the chap next door well enough to grumble companionably about the council bins.</p>
+
+        <p>Look at what we have allowed convenience technology to do to us instead. Today, millions of us live thirty-six inches apart behind shared concrete walls and do not know our next-door neighbour&rsquo;s Christian name. When we run out of shallots, we tap glass to summon an exhausted rider through tropical rain and tick <em>&ldquo;leave hanging on the guardhouse hook&rdquo;</em> expressly to avoid enduring four seconds of human eye contact. We inhabit 400-member Residents&rsquo; Association WhatsApp groups where grown adults compose vicious, Shakespearean denunciations at 11:45 p.m. regarding a silver Myvi parked two centimetres over a yellow visitor line&mdash;yet if we pass that very neighbour in the lift on Wednesday morning, both of us stare at our telephones as though decoding nuclear launch telemetry!</p>
+
+        <p>And when we feel uncertain, lonely, or stuck on a hard decision? Instead of walking thirty paces across the street to sit on a plastic stool with an old friend who loves us well enough to look us dead in the eye and say, <em>&ldquo;Listen to me, you absolute turnip, that idea will bankrupt you by Easter,&rdquo;</em> we retreat indoors and confide in a sycophantic chatbot engineered to tell us how visionary we are so our &ldquo;engagement metrics&rdquo; stay green.</p>
+
+        <p>That is the quiet tragedy of modern tech. It promised a global village and delivered eight billion soundproofed VIP booths with flattering mirrors bolted to the inside of the door. Disconnecting people from reality&mdash;and worse, disconnecting neighbours from needing one another&mdash;is too high a tax to pay for clever software.</p>
+
+        <h3>What we actually built, and who it is for</h3>
+
+        <p>So when we sat down to build Blue Spark, we resolved to take the extraordinary scientific engines forged from Silicon Valley to Beijing and wrap them in human restraint, shopkeeper honesty, and adult supervision. Not a digital flatterer designed to keep you glued to a chat window until midnight, and certainly not thirty unsupervised robots playing bumper cars with your bank balance&mdash;just a quiet, reliable steward that finishes the drudgery cleanly so you can shut the lid at six o&rsquo;clock and go live an actual human life.</p>
+
+        <p>Blue Spark runs on the machine the owner already owns. It remembers his firm&rsquo;s history properly. It opens the spreadsheet, drives the browser, and reads the screen in front of it. And&mdash;brace yourself for the most radical user-experience breakthrough of the decade&mdash;when it does not know something, it says so.</p>
+
+        <p>In one plain, unvarnished sentence, with zero flattery and zero theatrical weeping. Having been married twice, I am prepared to testify before the High Court that <em>&ldquo;I do not know&rdquo;</em> delivered without melodrama is the rarest, most stabilizing virtue in any partnership, carbon or silicon.</p>
+
+        <p><strong>And here is the part I should say out loud, because it is the reason any of this exists.</strong> I built Blue Spark because I needed it&mdash;a man with three generations to look after and no platform team to call at midnight. If it can be made to work for me, then I would like it to work for the people around me too: the hardware shop in Klang with one ledger and a leaking roof, the clinic in Subang that cannot afford a clerk, the tuition teacher running a class out of a spare room in Cheras. I would rather see a thing like this in the hands of ten thousand small families than in the hands of one more venture round. That is not charity, and it is not a business plan, and I am not pretending otherwise&mdash;it is just the old <em>kampung</em> rule, that a thing worth making is worth passing around. If I am the only man who benefits from this, I have built it wrong.</p>
+
+        <p>The architecture underneath is deliberately, gloriously unsexy. Where work must converge upon a single truth, <strong>one writer holds the pen</strong>. Every business number receives one canonical definition at the start of the morning rather than three competing alibis after tea. Results pass across by reference rather than by copy&mdash;because a copy is a silent fork, and a fork is simply an argument waiting until Friday evening to punch you on the nose. Where a job genuinely divides into independent threads that never need to agree, we run them in parallel, under supervision, and we state what the work will cost <em>before</em> anyone presses start.</p>
+
+        <h3>Our own receipts</h3>
+
+        <p>And because a builder who preaches frugality owes his readers his own receipts, I finally battered my way past two stubborn login walls yesterday morning to audit our exact seven-day compute ledger across both of our model backbones.</p>
+
+        <p>Over the past week, our workshop consumed <strong>833.9 million tokens</strong>&mdash;<strong>234.74 million tokens</strong> across Z.ai&rsquo;s GLM-5.4, GLM-5.3, and GLM-5.3-Flash models, alongside <strong>599,158,575 tokens</strong> across <strong>5,045 API requests</strong> on DeepSeek. We did not spend those eight hundred and thirty-three million tokens watching thirty digital interns fight over a branch name.</p>
+
+        <!-- ===== TABLE 2 ===== -->
+        <div class="table-wrap">
+          <table class="signs">
+            <thead>
+              <tr>
+                <th scope="col">Backbone</th>
+                <th scope="col">Tokens in seven days</th>
+                <th scope="col">Requests</th>
+                <th scope="col">Billed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>DeepSeek</strong></td><td>599,158,575</td><td>5,045</td><td class="yes">$10.82</td></tr>
+              <tr><td><strong>GLM 5.4 / 5.3 / 5.3-Flash</strong></td><td>234,740,000</td><td class="no">&mdash;</td><td>$81 at normal agent caching<br><span style="color:var(--muted)">ceiling $309 with every cache switched off</span></td></tr>
+              <tr><td><strong>Total</strong></td><td><strong>833,898,575</strong></td><td class="no">&mdash;</td><td><strong>$92 &middot; about RM 383</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>In seven days flat, we built a complete Kotlin Android APK now sitting in live testing. We scanned, compiled, and organised an entire <strong>12-gigabyte legal corpus</strong>. We repaired our vision and OCR pipeline, retuned our memory architecture, slew a maddening missions bottleneck that had haunted the floorboards for weeks, upgraded our voice stack, forged a brand-new user interface ready for unveiling, refactored our skill library, drafted a stack of essays&mdash;and, as the cherry on top, <strong>fixed full, working autonomy for Blue Spark</strong>.</p>
+
+        <p>Real, disciplined autonomy. The kind that quietly completes the brief while you are having dinner with your children, without inventing eighteen identical branches or setting the curtains alight.</p>
+
+        <p>Now brace yourself for the ruinous, apocalyptic Silicon Valley-scale invoice required to ship all nine of those engineering milestones in a single week. DeepSeek billed us <strong>$10.82 USD</strong>. Not per minute. For the entire week&mdash;nearly six hundred million tokens for roughly the price of two plates of <em>char kuey teow</em> and an iced <em>teh tarik</em> in Petaling Jaya, because proper context caching works wonders when you aren&rsquo;t stampeding a feral swarm. Across the aisle on GLM, valuing those 234.74 million tokens at live December pay-as-you-go API rates lands right around <strong>$81 USD</strong> under normal agent caching&mdash;and even if you switched every cache off like a reckless viscount raiding a Mayfair hotel minibar at full retail list price, it ceilings around $309, or under forty quid a week on a fixed coding plan.</p>
+
+        <p>Call the true open-market compute value <strong>$92 USD&mdash;roughly RM 383</strong>&mdash;for an entire week of heavy industrial engineering culminating in full autonomy. Recall that unmanaged Rust swarm swinging all the way up to <strong>$10,565</strong> on a single chore. For <strong>one-hundredth</strong> of the cost of thirty unsupervised prodigies colliding in a hallway, a blend of frontier AI science and stubborn Southeast Asian ledger-keeping shipped an Android app, digested twelve gigabytes of law, rebuilt half its own organs, and crossed the line into genuine autonomy.</p>
+
+        <p>Even so, I am not satisfied until the owner never has to hunt behind two login walls as I did yesterday. So the very next piece we lock onto the glass is the live meter: exact cost per answer, visible in plain ringgit and sen, <em>before</em> the work begins. At the exact same moment, the naked noun &ldquo;agent&rdquo; retires permanently from our vocabulary. Henceforth we sell a <em>supervised agent</em>, a <em>single-writer agent</em>, or a <em>retrieval agent</em>&mdash;because the moment a vendor says &ldquo;agent&rdquo; alone, he is invoicing the customer for his own confusion, and I have paid that tax enough times for two lifetimes.</p>
+
+        <h3>Two brick walls, and the kettle</h3>
+
+        <p>Every honest enterprise on this earth, from a garage startup in San Mateo to a family trading house in Selangor, eventually runs into the exact same two ancient brick walls&mdash;and neither of them is &ldquo;the market.&rdquo; It is always people, and it is always money.</p>
+
+        <p>We need Silicon Valley&rsquo;s fearless inventors dreaming up faster engines, and we cheer them on every time they push the horizon back. What Southeast Asia brings back across the ocean to meet them is the harbourmaster&rsquo;s ledger, a healthy allergy to sycophancy, and the grounded reminder that technology exists to serve human communities, not replace them.</p>
+
+        <p>If a quiet, truthful, affordable system like Blue Spark can knock down the money-and-admin wall for a three-person shop in Klang with a leaking roof&mdash;freeing its owner to lock up at six o&rsquo;clock, step out into the cool air after the evening rain, pass a hot bag of <em>pisang goreng</em> over the garden wall to the neighbour he hasn&rsquo;t properly spoken to in two years, and rejoin the messy, unscripted, irreplaceable human world&mdash;then this journey from Silicon Valley all the way home to Southeast Asia will have been worth every single sen. Not because I built a clever thing. Because the clever thing was worth passing around.</p>
+
+        <p>Stop letting a machine flatter you inside a room of one. Come outside; the kettle is on, and the real world is much funnier when we share the bill.</p>
+
+        <p class="endmark">&middot; &middot; &middot;</p>
+      </div>
+    </section>
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar">
+      <div class="box">
+        <h4>The Week, In Nine Lines</h4>
+        <p>1. A complete Kotlin Android APK, in live testing.</p>
+        <p>2. A 12-gigabyte legal corpus, scanned and organised.</p>
+        <p>3. Vision and OCR pipeline repaired.</p>
+        <p>4. Memory architecture retuned.</p>
+        <p>5. Missions bottleneck cleared.</p>
+        <p>6. Voice stack upgraded.</p>
+        <p>7. A new interface, ready for unveiling.</p>
+        <p>8. Skill library refactored.</p>
+        <p>9. Full working autonomy.</p>
+      </div>
+
+      <div class="box box-wide">
+        <h4>How This Issue Was Checked</h4>
+        <p>The token figures in this edition are <strong>read from our own provider usage ledger for the seven days to 11 December 2026</strong>, not estimated: 599,158,575 DeepSeek tokens across 5,045 requests, and 234.74 million GLM tokens. The DeepSeek charge of $10.82 is the billed amount. The GLM valuation of about $81, and the $309 ceiling, are <strong>our own arithmetic against live December pay-as-you-go rates</strong>, not an invoice, and are labelled as such in the piece. The blended $92 figure is derived from those two numbers, not billed by anyone.</p>
+        <p>The swarm figures &mdash; thirty agents, eighteen colliding on one branch name, roughly fifteen times the tokens of a single-agent baseline, and the $1,339 to $10,565 range on a Rust SQLite rebuild &mdash; are <strong>published figures from the vendors and researchers themselves</strong>, quoted as reported and not independently re-run by us.</p>
+        <p>The exchange rate used for RM 383 is approximate and rounded. Treat it as a shopping comparison, not a treasury record.</p>
+        <p>Figure 1 is drawn to true linear scale deliberately. It contains no invented data, and every number on it appears in the text above.</p>
+      </div>
+    </aside>
+
+  </main>
+
+  <footer class="colophon">
+    Blue Spark Intelligence &middot; Volume 4, Number 1 &middot; Published 11 December 2026 &middot; Written and edited by Ben Yeo &middot; Every claim in this issue is checkable.
+  </footer>
+
+</div>
+</body>
+</html>
